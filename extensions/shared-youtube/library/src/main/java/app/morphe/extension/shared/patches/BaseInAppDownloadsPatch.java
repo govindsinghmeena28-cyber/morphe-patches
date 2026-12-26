@@ -20,6 +20,8 @@ import com.google.protobuf.ByteString;
 import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.MessageLite;
 
+import dalvik.system.BaseDexClassLoader;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -29,6 +31,7 @@ import java.util.function.BiConsumer;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.Offline.OfflineCaptionTrack;
 import app.morphe.extension.shared.innertube.Offline.OfflineCaptionTracklist;
 import app.morphe.extension.shared.innertube.Offline.OfflineCaptions;
@@ -438,8 +441,8 @@ public class BaseInAppDownloadsPatch {
     }
 
     /**
-     * The device checks of the app can rule out AV1 even though the app has its own AV1 decoder,
-     * so the decoders of the device are not checked here.
+     * The device checks of the app can rule out AV1 even though another decoder of the device,
+     * or the AV1 decoder of the app, can play it.
      *
      * @return With 'Prefer AV1 download', the AV1 stream of the same quality as the selected stream,
      *         if that quality is up to 1080p. Otherwise the selected stream.
@@ -465,12 +468,22 @@ public class BaseInAppDownloadsPatch {
         for (FormatStreamInterface formatStream : streamingData.patch_getFormatStreams()) {
             String codec = codecOf(formatStream);
             if (isVideo(formatStream) && qualityOf(formatStream) == selectedQuality
-                    && codec.startsWith("av01") && !isHdrCodec(codec)) {
+                    && codec.startsWith("av01") && !isHdrCodec(codec)
+                    && (canDecode(formatStream) || hasAppAv1Decoder())) {
                 Logger.printDebug(() -> "Preferring AV1 stream: " + describe(formatStream));
                 return formatStream;
             }
         }
         return selected;
+    }
+
+    /**
+     * @return If the app includes its own dav1d AV1 decoder.
+     */
+    private static boolean hasAppAv1Decoder() {
+        ClassLoader classLoader = Utils.getContext().getClassLoader();
+        return classLoader instanceof BaseDexClassLoader dexClassLoader
+                && dexClassLoader.findLibrary("dav1dJNI") != null;
     }
 
     /**
