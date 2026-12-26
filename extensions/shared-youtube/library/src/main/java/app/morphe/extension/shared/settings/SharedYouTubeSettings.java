@@ -175,6 +175,7 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final BooleanSetting DOWNLOAD_FORCE_1080P = new BooleanSetting("morphe_download_force_1080p", FALSE, DOWNLOAD_MODE.availability(DownloadMode.IN_APP));
     // Only YouTube has a preference for this.
     public static final BooleanSetting DOWNLOAD_PREFER_AV1 = new BooleanSetting("morphe_download_prefer_av1", FALSE, DOWNLOAD_MODE.availability(DownloadMode.IN_APP));
+    public static final BooleanSetting DOWNLOAD_AV1_KEEP_OPUS = new BooleanSetting("morphe_download_av1_keep_opus", FALSE, parent(DOWNLOAD_PREFER_AV1));
     // Language of the audio track in-app downloads save, such as "ru". Empty saves the default track.
     public static final StringSetting DOWNLOAD_AUDIO_LANGUAGE = new StringSetting("morphe_download_audio_language", "", DOWNLOAD_MODE.availability(DownloadMode.IN_APP));
     // YouTube only saves videos in the app with these download modes.

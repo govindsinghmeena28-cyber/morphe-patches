@@ -334,7 +334,8 @@ public class BaseInAppDownloadsPatch {
         }
         FormatStreamInterface languageStream = selectLanguageAudioStream(audioStream, streamingData);
         try {
-            if (videoStream == null || isWebm(languageStream) == isWebm(videoStream)) {
+            if (videoStream == null || isWebm(languageStream) == isWebm(videoStream)
+                    || isOpusKeptWithAv1(videoStream)) {
                 return languageStream;
             }
 
@@ -357,6 +358,16 @@ public class BaseInAppDownloadsPatch {
             Logger.printException(() -> "selectDownloadAudioStream failure", ex);
             return languageStream;
         }
+    }
+
+    /**
+     * @return If the audio stream the app picked is saved with the AV1 video, even if it is
+     *         in the other container and the export of the download is then two files.
+     */
+    private static boolean isOpusKeptWithAv1(FormatStreamInterface videoStream) {
+        return SharedYouTubeSettings.DOWNLOAD_PREFER_AV1.get()
+                && SharedYouTubeSettings.DOWNLOAD_AV1_KEEP_OPUS.get()
+                && codecOf(videoStream).startsWith("av01");
     }
 
     /**
