@@ -26,7 +26,6 @@ import java.util.List;
 import java.util.Map;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.IntegerSetting;
@@ -401,7 +400,7 @@ public class RememberVideoQualityPatch {
                                                  @Nullable MessageLite mediaCapabilities) {
         try {
             // Temporary test logging, before the checks below so it is logged with any quality setting.
-            if (mediaCapabilities != null && !mediaCapabilitiesLogged && BaseSettings.DEBUG.get()) {
+            if (mediaCapabilities != null && !mediaCapabilitiesLogged) {
                 mediaCapabilitiesLogged = true;
                 logAllCapabilityFields(mediaCapabilities.toByteArray());
             }
