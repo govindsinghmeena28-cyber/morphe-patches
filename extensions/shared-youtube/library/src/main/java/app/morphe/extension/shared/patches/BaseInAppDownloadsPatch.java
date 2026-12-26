@@ -25,6 +25,7 @@ import dalvik.system.BaseDexClassLoader;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiConsumer;
 
@@ -172,6 +173,12 @@ public class BaseInAppDownloadsPatch {
      * the app picked for the other qualities. AV1 is last, as the fewest devices can decode it.
      */
     private static final String[] FORCED_STREAM_CODECS = {"vp9", "vp09", "avc1", "av01"};
+
+    /**
+     * Itags of the AVC and VP9 streams of 720p and 1080p with more than 30 FPS. The AV1 itags
+     * are the same for every frame rate, so the frame rate is known from the selected stream.
+     */
+    private static final Set<Integer> HIGH_FRAME_RATE_ITAGS = Set.of(298, 299, 302, 303);
 
     /**
      * Same as MediaFormat.MIMETYPE_VIDEO_AV1, which is only available with Android 10 and newer.
@@ -445,7 +452,8 @@ public class BaseInAppDownloadsPatch {
      * or the AV1 decoder of the app, can play it.
      *
      * @return With 'Prefer AV1 download', the AV1 stream of the same quality as the selected stream,
-     *         if that quality is up to 1080p. Otherwise the selected stream.
+     *         if that quality is up to 1080p and the video is not of a high frame rate.
+     *         Otherwise the selected stream.
      */
     @Nullable
     private static FormatStreamInterface preferAv1Stream(int quality, StreamingDataInterface streamingData,
@@ -461,7 +469,9 @@ public class BaseInAppDownloadsPatch {
         final int selectedQuality = qualityOf(selected);
         String selectedCodec = codecOf(selected);
         if (selectedQuality <= 0 || selectedQuality > FULL_HD_HEIGHT
-                || selectedCodec.startsWith("av01") || isHdrCodec(selectedCodec)) {
+                || selectedCodec.startsWith("av01") || isHdrCodec(selectedCodec)
+                // Software AV1 decoding can drop frames at high frame rates.
+                || HIGH_FRAME_RATE_ITAGS.contains(selected.patch_getItag())) {
             return selected;
         }
 
