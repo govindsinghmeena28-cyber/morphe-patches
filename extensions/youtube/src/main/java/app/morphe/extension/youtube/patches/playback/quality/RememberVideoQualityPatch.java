@@ -14,8 +14,10 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import androidx.annotation.Nullable;
 
+import com.google.protobuf.CodedInputStream;
 import com.google.protobuf.MessageLite;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -24,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.IntegerSetting;
@@ -348,6 +351,35 @@ public class RememberVideoQualityPatch {
         return resolution;
     }
 
+    private static volatile boolean mediaCapabilitiesLogged;
+
+    /**
+     * Temporary test logging of every field of the video format capabilities, by field number,
+     * as the proto of the app declares only some of them.
+     */
+    private static void logAllCapabilityFields(byte[] bytes) throws IOException {
+        for (VideoFormatCapability capability :
+                MediaCapabilities.parseFrom(bytes).getVideoFormatCapabilitiesList()) {
+            CodedInputStream input = CodedInputStream.newInstance(capability.toByteArray());
+            StringBuilder builder = new StringBuilder("Video format capability:");
+            int tag;
+            while ((tag = input.readTag()) != 0) {
+                builder.append(" field").append(tag >>> 3).append('=');
+                switch (tag & 7) {
+                    case 0 -> builder.append(input.readUInt64());
+                    case 1 -> builder.append(input.readFixed64());
+                    case 2 -> builder.append("bytes(").append(input.readByteArray().length).append(')');
+                    case 5 -> builder.append(input.readFixed32());
+                    default -> {
+                        builder.append("unknown");
+                        input.skipField(tag);
+                    }
+                }
+            }
+            Logger.printDebug(builder::toString);
+        }
+    }
+
     /**
      * Injection point.
      * <p>
@@ -368,6 +400,12 @@ public class RememberVideoQualityPatch {
                                                  @Nullable List<?> otherFormats,
                                                  @Nullable MessageLite mediaCapabilities) {
         try {
+            // Temporary test logging, before the checks below so it is logged with any quality setting.
+            if (mediaCapabilities != null && !mediaCapabilitiesLogged && BaseSettings.DEBUG.get()) {
+                mediaCapabilitiesLogged = true;
+                logAllCapabilityFields(mediaCapabilities.toByteArray());
+            }
+
             if (resolution <= 0 || getUserSelectedQuality() != null
                     || getDefaultQualityResolution() == VideoInformation.AUTOMATIC_VIDEO_QUALITY_VALUE) {
                 return -1;
