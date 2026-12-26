@@ -83,6 +83,7 @@ private val downloadsResourcePatch = patch {
         PreferenceScreen.DOWNLOADS.addPreferences(
             ListPreference("morphe_download_mode"),
             SwitchPreference("morphe_download_force_4k", summary = true),
+            SwitchPreference("morphe_download_prefer_av1", summary = true),
             ListPreference(
                 "morphe_download_audio_language",
                 tag = "app.morphe.extension.youtube.settings.preference.DownloadAudioLanguagePreference",

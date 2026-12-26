@@ -427,13 +427,61 @@ public class BaseInAppDownloadsPatch {
 
     /**
      * @param stream Video stream the app picked, or null.
-     * @return A stream of the quality if the app picked none, and the quality is forced,
-     *         otherwise the stream the app picked.
+     * @return The video stream a download of the quality saves, or null.
      */
     @Nullable
     protected static FormatStreamInterface getDownloadVideoStream(int quality, int maxHeight,
                                                                   StreamingDataInterface streamingData,
                                                                   @Nullable FormatStreamInterface stream) {
+        return preferAv1Stream(quality, streamingData,
+                getForcedVideoStream(quality, maxHeight, streamingData, stream));
+    }
+
+    /**
+     * The device checks of the app can rule out AV1 even though the app has its own AV1 decoder,
+     * so the decoders of the device are not checked here.
+     *
+     * @return With 'Prefer AV1 download', the AV1 stream of the same quality as the selected stream,
+     *         if that quality is up to 1080p. Otherwise the selected stream.
+     */
+    @Nullable
+    private static FormatStreamInterface preferAv1Stream(int quality, StreamingDataInterface streamingData,
+                                                         @Nullable FormatStreamInterface selected) {
+        // A quality of 0 is audio only, which saves no video stream.
+        if (quality <= 0 || selected == null || !isInAppDownloadMode()
+                || !SharedYouTubeSettings.DOWNLOAD_PREFER_AV1.get()) {
+            return selected;
+        }
+
+        // The quality of the selected stream, so the app can still drop a quality of the picker
+        // that saves the same video as a lower one.
+        final int selectedQuality = qualityOf(selected);
+        String selectedCodec = codecOf(selected);
+        if (selectedQuality <= 0 || selectedQuality > FULL_HD_HEIGHT
+                || selectedCodec.startsWith("av01") || isHdrCodec(selectedCodec)) {
+            return selected;
+        }
+
+        for (FormatStreamInterface formatStream : streamingData.patch_getFormatStreams()) {
+            String codec = codecOf(formatStream);
+            if (isVideo(formatStream) && qualityOf(formatStream) == selectedQuality
+                    && codec.startsWith("av01") && !isHdrCodec(codec)) {
+                Logger.printDebug(() -> "Preferring AV1 stream: " + describe(formatStream));
+                return formatStream;
+            }
+        }
+        return selected;
+    }
+
+    /**
+     * @param stream Video stream the app picked, or null.
+     * @return A stream of the quality if the app picked none, and the quality is forced,
+     *         otherwise the stream the app picked.
+     */
+    @Nullable
+    private static FormatStreamInterface getForcedVideoStream(int quality, int maxHeight,
+                                                              StreamingDataInterface streamingData,
+                                                              @Nullable FormatStreamInterface stream) {
         // A quality of 0 is audio only, which saves no video stream.
         if (quality <= 0 || !isInAppDownloadMode()) {
             return stream;
