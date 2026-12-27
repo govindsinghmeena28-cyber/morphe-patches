@@ -29,6 +29,10 @@ import java.util.Map;
 import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.settings.IntegerSetting;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.youtube.innertube.ClientAbrStateOuterClass.MediaCapabilities;
+import app.morphe.extension.youtube.innertube.ClientAbrStateOuterClass.VideoFormatCapability;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.Offline.ButtonCommand;
@@ -64,6 +68,50 @@ import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings("unused")
 public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
+
+    /** Codec identifier used by YouTube for AV1 in MediaCapabilities. */
+    private static final int AV1_CODEC = 8;
+
+    /**
+     * Called whenever YouTube builds the decoder capabilities sent with its requests.
+     * Keep the last AV1 entry: some request paths legitimately omit AV1 from the list.
+     */
+    public static void setMediaCapabilities(@Nullable MessageLite mediaCapabilities) {
+        if (mediaCapabilities == null) {
+            return;
+        }
+        try {
+            VideoFormatCapability bestAv1 = null;
+            for (VideoFormatCapability capability : MediaCapabilities.parseFrom(
+                    mediaCapabilities.toByteArray()).getVideoFormatCapabilitiesList()) {
+                if (capability.getCodec() != AV1_CODEC
+                        || capability.getMaxWidth() <= 0 || capability.getMaxHeight() <= 0) {
+                    continue;
+                }
+                if (bestAv1 == null
+                        || (long) capability.getMaxWidth() * capability.getMaxHeight()
+                        > (long) bestAv1.getMaxWidth() * bestAv1.getMaxHeight()) {
+                    bestAv1 = capability;
+                }
+            }
+
+            if (bestAv1 != null) {
+                saveIfChanged(SharedYouTubeSettings.DOWNLOAD_AV1_MAX_WIDTH, bestAv1.getMaxWidth());
+                saveIfChanged(SharedYouTubeSettings.DOWNLOAD_AV1_MAX_HEIGHT, bestAv1.getMaxHeight());
+                saveIfChanged(SharedYouTubeSettings.DOWNLOAD_AV1_MAX_FPS, bestAv1.getMaxFramerate());
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setMediaCapabilities failure", ex);
+        }
+    }
+
+    private static void saveIfChanged(IntegerSetting setting, int value) {
+        if (setting.get() != value) {
+            setting.save(value);
+            Logger.printDebug(() -> "Saved YouTube AV1 capability " + setting.key + ": " + value);
+        }
+    }
+
 
     /** Injection point. Let the native downloader save the preferred translation alongside the source. */
     @Nullable
