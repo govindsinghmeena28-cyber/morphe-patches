@@ -477,8 +477,9 @@ public class BaseInAppDownloadsPatch {
                         qualityStreams.removeIf(formatStream -> !canDecode(formatStream));
                     }
                     if (!qualityStreams.isEmpty()) {
-                        selected = preferredStream(qualityStreams, isFullHd ? null : stream);
-                        Logger.printDebug(() -> "Forcing " + quality + "p stream: " + describe(selected));
+                        FormatStreamInterface forcedStream = preferredStream(qualityStreams, isFullHd ? null : stream);
+                        selected = forcedStream;
+                        Logger.printDebug(() -> "Forcing " + quality + "p stream: " + describe(forcedStream));
                     }
                 }
             }
