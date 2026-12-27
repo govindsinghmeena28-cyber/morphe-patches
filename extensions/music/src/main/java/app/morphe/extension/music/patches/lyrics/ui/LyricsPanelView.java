@@ -13,6 +13,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
@@ -123,6 +124,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.BackCallback;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewAnimations;
 
@@ -233,14 +235,6 @@ public final class LyricsPanelView extends FrameLayout
         }
     };
 
-    void setDynamicBackgroundVisibility(int visibility) {
-        dynamicBackgroundView.setVisibility(visibility);
-    }
-
-    void setDynamicBackgroundFullscreen(boolean fullscreen) {
-        dynamicBackgroundView.setFullscreenSurface(fullscreen);
-    }
-
     /**
      * Shows or hides the animated artwork to match the background style and the song.
      *
@@ -285,24 +279,21 @@ public final class LyricsPanelView extends FrameLayout
     }
 
     void applyBackground() {
+        final boolean fullscreen = isFullscreen();
         Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
         lastBackgroundArtwork = artwork;
-        if (isFullscreen()) {
-            fullscreenController.applyFullscreenBackground();
-            return;
-        }
+        dynamicBackgroundView.setFullscreenSurface(fullscreen);
         boolean artworkShown = syncAnimatedArtworkBackground();
-        setDynamicBackgroundFullscreen(false);
-        Bitmap photo = LyricsBackgroundStyle.getCachedSurfacePhoto(getContext(), false);
+        Bitmap photo = LyricsBackgroundStyle.getCachedSurfacePhoto(getContext(), fullscreen);
         if (artworkShown) {
             setBackground(null);
             dynamicBackgroundView.setVisibility(GONE);
-        } else if (LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(false, artwork, photo)) {
-            setBackground(null);
+        } else if (LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(fullscreen, artwork, photo)) {
+            setBackground(fullscreen ? fullscreenController.dynamicBackgroundBase() : null);
             dynamicBackgroundView.setVisibility(
-                    LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, photo) ? VISIBLE : GONE);
+                    LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(fullscreen, photo) ? VISIBLE : GONE);
         } else {
-            setBackground(LyricsBackgroundStyle.createSurfaceBackground(false, artwork, photo));
+            setBackground(LyricsBackgroundStyle.createSurfaceBackground(fullscreen, artwork, photo));
             dynamicBackgroundView.setVisibility(GONE);
         }
     }
@@ -315,16 +306,10 @@ public final class LyricsPanelView extends FrameLayout
     }
 
     private void applyTextColorOverrideForCurrentState() {
-        if (isFullscreen()) {
-            fullscreenController.applyTextColorOverride();
-            return;
-        }
-        // Default white keeps the app colors in the panel, unless the background is light.
-        boolean keepAppColors = LyricsBackgroundStyle.isDefaultTextColorSlot(
-                LyricsBackgroundStyle.savedTextColorSlot(false))
-                && !LyricsBackgroundStyle.hasLightSolidBackground(false);
-        LyricsColors.applyFullscreenOverride(keepAppColors
-                ? null : LyricsBackgroundStyle.resolveSurfaceTextColor(false));
+        final boolean fullscreen = isFullscreen();
+        // Default white keeps the app colors, unless the background is light.
+        LyricsColors.applyFullscreenOverride(LyricsBackgroundStyle.keepsAppTextColor(fullscreen)
+                ? null : LyricsBackgroundStyle.resolveSurfaceTextColor(fullscreen));
     }
 
     void applyTextColorForCurrentState() {
@@ -370,6 +355,8 @@ public final class LyricsPanelView extends FrameLayout
     private final RectF sharePillRect = new RectF();
     private boolean isShareSelectionMode;
     private boolean shareExportInProgress;
+    @Nullable
+    private Runnable stopBackCallback;
     private final ProgressBar progressBar;
     private final TextView transcribePromptView;
     private final TextView jumpToCurrentView;
@@ -661,7 +648,7 @@ public final class LyricsPanelView extends FrameLayout
         AnimatedArtworkPatch.addArtworkFileListener(artworkFileListener);
 
         dynamicBackgroundView = new DynamicBackgroundView(context);
-        dynamicBackgroundView.setVisibility(Settings.LYRICS_DYNAMIC_BACKGROUND.get() ? VISIBLE : GONE);
+        dynamicBackgroundView.setVisibility(LyricsBackgroundStyle.isDynamicBlurEnabled(false) ? VISIBLE : GONE);
         addView(dynamicBackgroundView, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
         final int horizontalPadding = Dim.dp24;
@@ -1323,19 +1310,46 @@ public final class LyricsPanelView extends FrameLayout
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
-        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && fullscreenController.isFullscreen()) {
+        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && handlesBack()) {
             if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
-                fullscreenController.onBackPressed();
-            }
-            return true;
-        }
-        if (isShareSelectionMode && event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
-            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled() && !shareExportInProgress) {
-                exitShareSelectionMode();
+                onBack();
             }
             return true;
         }
         return super.dispatchKeyEvent(event);
+    }
+
+    private boolean handlesBack() {
+        return isShareSelectionMode || isFullscreen();
+    }
+
+    private void onBack() {
+        if (!isShareSelectionMode) {
+            fullscreenController.onBackPressed();
+        } else if (!shareExportInProgress) {
+            exitShareSelectionMode();
+        }
+    }
+
+    /**
+     * Call when {@link #handlesBack()} can have changed.
+     */
+    void updateBackCallback() {
+        if (!handlesBack()) {
+            removeBackCallback();
+        } else if (stopBackCallback == null) {
+            Activity activity = Utils.getActivity();
+            if (activity != null) {
+                stopBackCallback = BackCallback.register(activity.getWindow(), this::onBack);
+            }
+        }
+    }
+
+    private void removeBackCallback() {
+        if (stopBackCallback != null) {
+            stopBackCallback.run();
+            stopBackCallback = null;
+        }
     }
 
     @Override
@@ -1493,6 +1507,7 @@ public final class LyricsPanelView extends FrameLayout
         try {
             LyricsManager.getInstance().addListener(this);
             scrollEngine.attach();
+            updateBackCallback();
             applyBackground();
             applyTextColorForCurrentState();
             handler.removeCallbacks(ticker);
@@ -1527,6 +1542,7 @@ public final class LyricsPanelView extends FrameLayout
             }
             setKeepScreenOn(false);
             fullscreenController.onDetached();
+            removeBackCallback();
             footerBlur.cancel();
             scrollEngine.cleanup();
             LyricsManager.getInstance().removeListener(this);
@@ -5776,6 +5792,7 @@ public final class LyricsPanelView extends FrameLayout
         lastBuiltRightAligned = null;
         if (!preserveReusableCaches && isShareSelectionMode) {
             isShareSelectionMode = false;
+            updateBackCallback();
             shareExportInProgress = false;
             shareSelection.clear();
             shareSelectionBar.animate().cancel();
@@ -6997,6 +7014,7 @@ public final class LyricsPanelView extends FrameLayout
             return;
         }
         isShareSelectionMode = true;
+        updateBackCallback();
         shareExportInProgress = false;
         shareSelection.preselectActiveLines(
                 current.lines(),
@@ -7058,6 +7076,7 @@ public final class LyricsPanelView extends FrameLayout
             return;
         }
         isShareSelectionMode = false;
+        updateBackCallback();
         shareExportInProgress = false;
         shareSelection.clear();
         applyShareSelectionHighlights();
