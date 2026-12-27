@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -350,7 +351,34 @@ public class RememberVideoQualityPatch {
         return resolution;
     }
 
-    private static volatile boolean mediaCapabilitiesLogged;
+    private static final AtomicInteger mediaCapabilitiesBuildCount = new AtomicInteger();
+
+    /**
+     * Injection point.
+     * <p>
+     * Temporary test logging of every time the video format capabilities are built, and by which code.
+     */
+    public static void onMediaCapabilitiesBuilt(@Nullable MessageLite mediaCapabilities) {
+        try {
+            final int count = mediaCapabilitiesBuildCount.incrementAndGet();
+            if (count > 30) {
+                return;
+            }
+            StringBuilder callers = new StringBuilder();
+            StackTraceElement[] stack = new Throwable().getStackTrace();
+            for (int i = 1; i < Math.min(stack.length, 8); i++) {
+                callers.append(' ').append(stack[i].getClassName())
+                        .append('.').append(stack[i].getMethodName());
+            }
+            Logger.printDebug(() -> "Video format capabilities built #" + count
+                    + (mediaCapabilities == null ? " (null)" : "") + " callers:" + callers);
+            if (mediaCapabilities != null) {
+                logAllCapabilityFields(mediaCapabilities.toByteArray());
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onMediaCapabilitiesBuilt failure", ex);
+        }
+    }
 
     /**
      * Temporary test logging of every field of the video format capabilities, by field number,
@@ -399,12 +427,6 @@ public class RememberVideoQualityPatch {
                                                  @Nullable List<?> otherFormats,
                                                  @Nullable MessageLite mediaCapabilities) {
         try {
-            // Temporary test logging, before the checks below so it is logged with any quality setting.
-            if (mediaCapabilities != null && !mediaCapabilitiesLogged) {
-                mediaCapabilitiesLogged = true;
-                logAllCapabilityFields(mediaCapabilities.toByteArray());
-            }
-
             if (resolution <= 0 || getUserSelectedQuality() != null
                     || getDefaultQualityResolution() == VideoInformation.AUTOMATIC_VIDEO_QUALITY_VALUE) {
                 return -1;
