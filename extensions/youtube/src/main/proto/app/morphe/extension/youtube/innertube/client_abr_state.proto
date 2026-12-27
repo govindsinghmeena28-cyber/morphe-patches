@@ -29,4 +29,6 @@ message VideoFormatCapability {
     optional int32 codec = 1;
     optional int32 maxHeight = 3;
     optional int32 maxWidth = 4;
+    // Highest frame rate of the codec, only declared for a codec with a limit, such as software AV1.
+    optional int32 maxFramerate = 11;
 }

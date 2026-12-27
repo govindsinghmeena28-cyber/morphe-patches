@@ -1,5 +1,6 @@
 package app.morphe.extension.shared.settings;
 
+import app.morphe.extension.shared.settings.IntegerSetting;
 import static java.lang.Boolean.FALSE;
 import static java.lang.Boolean.TRUE;
 import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC;
@@ -176,6 +177,11 @@ public class SharedYouTubeSettings extends BaseSettings {
     // Only YouTube has a preference for this.
     public static final BooleanSetting DOWNLOAD_PREFER_AV1 = new BooleanSetting("morphe_download_prefer_av1", FALSE, DOWNLOAD_MODE.availability(DownloadMode.IN_APP));
     public static final BooleanSetting DOWNLOAD_AV1_KEEP_OPUS = new BooleanSetting("morphe_download_av1_keep_opus", FALSE, parent(DOWNLOAD_PREFER_AV1));
+    // Largest AV1 video the app declares the device can play, or 0 if not yet known.
+    public static final IntegerSetting DOWNLOAD_AV1_MAX_WIDTH = new IntegerSetting("morphe_download_av1_max_width", 0, false, ImportExport.EXCLUDE);
+    public static final IntegerSetting DOWNLOAD_AV1_MAX_HEIGHT = new IntegerSetting("morphe_download_av1_max_height", 0, false, ImportExport.EXCLUDE);
+    // Highest AV1 frame rate the app declares, or 0 if it declares no limit.
+    public static final IntegerSetting DOWNLOAD_AV1_MAX_FPS = new IntegerSetting("morphe_download_av1_max_fps", 0, false, ImportExport.EXCLUDE);
     // Language of the audio track in-app downloads save, such as "ru". Empty saves the default track.
     public static final StringSetting DOWNLOAD_AUDIO_LANGUAGE = new StringSetting("morphe_download_audio_language", "", DOWNLOAD_MODE.availability(DownloadMode.IN_APP));
     // YouTube only saves videos in the app with these download modes.

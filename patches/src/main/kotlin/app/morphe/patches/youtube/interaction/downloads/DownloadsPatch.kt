@@ -66,6 +66,7 @@ import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -174,6 +175,19 @@ val downloadsPatch = patch(
 
     execute {
         addPlayerTopButton(EXTENSION_BUTTON)
+
+        // Save what the device can play, to choose the codec of the downloads.
+        MediaCapabilitiesBuilderFingerprint.method.apply {
+            findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
+                val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                addInstructionsAtControlFlowLabel(
+                    index,
+                    "invoke-static/range { v$register .. v$register }, " +
+                            "$EXTENSION_IN_APP_DOWNLOADS_CLASS->setMediaCapabilities(Lcom/google/protobuf/MessageLite;)V"
+                )
+            }
+        }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
         setExtensionIsPatchIncluded(EXTENSION_SHORTS_DOWNLOAD_BUTTON)

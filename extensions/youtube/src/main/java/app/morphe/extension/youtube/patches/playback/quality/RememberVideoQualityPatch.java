@@ -14,17 +14,14 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import androidx.annotation.Nullable;
 
-import com.google.protobuf.CodedInputStream;
 import com.google.protobuf.MessageLite;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -349,62 +346,6 @@ public class RememberVideoQualityPatch {
             qualityResolution = lowerResolution;
         }
         return resolution;
-    }
-
-    private static final AtomicInteger mediaCapabilitiesBuildCount = new AtomicInteger();
-
-    /**
-     * Injection point.
-     * <p>
-     * Temporary test logging of every time the video format capabilities are built, and by which code.
-     */
-    public static void onMediaCapabilitiesBuilt(@Nullable MessageLite mediaCapabilities) {
-        try {
-            final int count = mediaCapabilitiesBuildCount.incrementAndGet();
-            if (count > 30) {
-                return;
-            }
-            StringBuilder callers = new StringBuilder();
-            StackTraceElement[] stack = new Throwable().getStackTrace();
-            for (int i = 1; i < Math.min(stack.length, 8); i++) {
-                callers.append(' ').append(stack[i].getClassName())
-                        .append('.').append(stack[i].getMethodName());
-            }
-            Logger.printDebug(() -> "Video format capabilities built #" + count
-                    + (mediaCapabilities == null ? " (null)" : "") + " callers:" + callers);
-            if (mediaCapabilities != null) {
-                logAllCapabilityFields(mediaCapabilities.toByteArray());
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "onMediaCapabilitiesBuilt failure", ex);
-        }
-    }
-
-    /**
-     * Temporary test logging of every field of the video format capabilities, by field number,
-     * as the proto of the app declares only some of them.
-     */
-    private static void logAllCapabilityFields(byte[] bytes) throws IOException {
-        for (VideoFormatCapability capability :
-                MediaCapabilities.parseFrom(bytes).getVideoFormatCapabilitiesList()) {
-            CodedInputStream input = CodedInputStream.newInstance(capability.toByteArray());
-            StringBuilder builder = new StringBuilder("Video format capability:");
-            int tag;
-            while ((tag = input.readTag()) != 0) {
-                builder.append(" field").append(tag >>> 3).append('=');
-                switch (tag & 7) {
-                    case 0 -> builder.append(input.readUInt64());
-                    case 1 -> builder.append(input.readFixed64());
-                    case 2 -> builder.append("bytes(").append(input.readByteArray().length).append(')');
-                    case 5 -> builder.append(input.readFixed32());
-                    default -> {
-                        builder.append("unknown");
-                        input.skipField(tag);
-                    }
-                }
-            }
-            Logger.printDebug(builder::toString);
-        }
     }
 
     /**

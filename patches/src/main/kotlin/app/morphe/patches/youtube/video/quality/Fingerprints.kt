@@ -157,16 +157,6 @@ internal object ClientAbrStateFingerprint : Fingerprint(
 )
 
 /**
- * Temporary test: builds the video format capabilities of the device.
- */
-internal object MediaCapabilitiesBuilderFingerprint : Fingerprint(
-    returnType = $$"Lcom/google/android/apps/youtube/proto/streaming/MediaCapabilitiesOuterClass$MediaCapabilities;",
-    filters = listOf(
-        string("PlayerConfig is null.")
-    )
-)
-
-/**
  * Quality last selected in the quality menu, kept by YouTube for the next videos.
  * The player uses it as a fixed quality, and it is sent with the SABR requests.
  * The direction is how the selected quality compares to the quality playing when it was selected.

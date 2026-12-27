@@ -368,19 +368,6 @@ val rememberVideoQualityPatch = patch {
             it.fieldReference
         }
         val fixedQualityMethod = FixedVideoQualityConstraintFingerprint.method
-        // Temporary test logging of when the video format capabilities are built.
-        MediaCapabilitiesBuilderFingerprint.method.apply {
-            findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
-                val register = getInstruction<OneRegisterInstruction>(index).registerA
-
-                addInstructionsAtControlFlowLabel(
-                    index,
-                    "invoke-static/range { v$register .. v$register }, " +
-                            "$EXTENSION_CLASS->onMediaCapabilitiesBuilt(Lcom/google/protobuf/MessageLite;)V"
-                )
-            }
-        }
-
         SabrFormatSelectionFingerprint.method.apply {
             val selectableFormatsIndex = parameterTypes.indexOfFirst { it.toString() == SELECTABLE_FORMATS_TYPE }
             // Wide parameters use two registers.
