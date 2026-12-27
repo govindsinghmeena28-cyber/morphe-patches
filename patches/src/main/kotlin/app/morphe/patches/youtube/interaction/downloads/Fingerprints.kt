@@ -31,7 +31,7 @@ import com.android.tools.smali.dexlib2.Opcode
  * Builds the decoder capabilities that YouTube sends with its requests.
  */
 internal object MediaCapabilitiesBuilderFingerprint : Fingerprint(
-    returnType = $"Lcom/google/android/apps/youtube/proto/streaming/MediaCapabilitiesOuterClass$MediaCapabilities;",
+    returnType = "Lcom/google/android/apps/youtube/proto/streaming/MediaCapabilitiesOuterClass\\$MediaCapabilities;",
     filters = listOf(
         string("PlayerConfig is null.")
     )
