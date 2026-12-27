@@ -27,6 +27,16 @@ import app.morphe.patches.youtube.video.information.ChannelInformationFingerprin
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
+/**
+ * Builds the decoder capabilities that YouTube sends with its requests.
+ */
+internal object MediaCapabilitiesBuilderFingerprint : Fingerprint(
+    returnType = $"Lcom/google/android/apps/youtube/proto/streaming/MediaCapabilitiesOuterClass$MediaCapabilities;",
+    filters = listOf(
+        string("PlayerConfig is null.")
+    )
+)
+
 internal object YouTubeOfflineVideoEndpointFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
