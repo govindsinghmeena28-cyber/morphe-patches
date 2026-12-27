@@ -173,6 +173,19 @@ val downloadsPatch = patch(
     execute {
         addPlayerTopButton(EXTENSION_BUTTON)
 
+        // Capture YouTube's own AV1 decoder limits before download stream selection.
+        MediaCapabilitiesBuilderFingerprint.method.apply {
+            findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
+                val register = getInstruction<OneRegisterInstruction>(index).registerA
+                addInstructionsAtControlFlowLabel(
+                    index,
+                    "invoke-static/range { v$register .. v$register }, " +
+                        "$EXTENSION_IN_APP_DOWNLOADS_CLASS->setMediaCapabilities(Lcom/google/protobuf/MessageLite;)V"
+                )
+            }
+        }
+
+
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
         setExtensionIsPatchIncluded(EXTENSION_SHORTS_DOWNLOAD_BUTTON)
         setExtensionIsPatchIncluded(EXTENSION_EXPORT_DOWNLOAD_BUTTON)
