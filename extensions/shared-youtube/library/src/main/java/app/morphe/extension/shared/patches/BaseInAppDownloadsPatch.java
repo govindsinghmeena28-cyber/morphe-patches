@@ -23,6 +23,7 @@ import com.google.protobuf.MessageLite;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiConsumer;
 
@@ -169,6 +170,15 @@ public class BaseInAppDownloadsPatch {
      * the app picked for the other qualities. AV1 is last, as the fewest devices can decode it.
      */
     private static final String[] FORCED_STREAM_CODECS = {"vp9", "vp09", "avc1", "av01"};
+
+    /**
+     * Itags of VP9 and AVC streams that indicate a frame rate above 30 FPS.
+     * AV1 itags do not reliably distinguish frame rates, so use the app-picked
+     * stream as the frame-rate reference when one is available.
+     */
+    private static final Set<Integer> HIGH_FRAME_RATE_ITAGS = Set.of(
+            298, 299, 302, 303, 304, 305, 308, 315
+    );
 
     /**
      * Same as MediaFormat.MIMETYPE_VIDEO_AV1, which is only available with Android 10 and newer.
@@ -434,56 +444,100 @@ public class BaseInAppDownloadsPatch {
     protected static FormatStreamInterface getDownloadVideoStream(int quality, int maxHeight,
                                                                   StreamingDataInterface streamingData,
                                                                   @Nullable FormatStreamInterface stream) {
-        // A quality of 0 is audio only, which saves no video stream.
+        // Audio-only downloads and other download modes keep the app's original behavior.
         if (quality <= 0 || !isInAppDownloadMode()) {
             return stream;
         }
 
-        if (stream != null && qualityOf(stream) == quality) {
-            return stream;
-        }
-
-        List<FormatStreamInterface> qualityStreams = new ArrayList<>();
-        for (FormatStreamInterface formatStream : streamingData.patch_getFormatStreams()) {
-            if (isVideo(formatStream) && qualityOf(formatStream) == quality) {
-                qualityStreams.add(formatStream);
+        FormatStreamInterface selected = stream;
+        if (selected == null || qualityOf(selected) != quality) {
+            List<FormatStreamInterface> qualityStreams = new ArrayList<>();
+            for (FormatStreamInterface formatStream : streamingData.patch_getFormatStreams()) {
+                if (isVideo(formatStream) && qualityOf(formatStream) == quality) {
+                    qualityStreams.add(formatStream);
+                }
             }
-        }
-        if (qualityStreams.isEmpty()) {
-            Logger.printDebug(() -> quality + "p is not available, the video has no stream of it");
-            return stream;
-        }
 
-        Logger.printDebug(() -> {
-            String picked = stream == null
-                    ? "no stream"
-                    : qualityOf(stream) + "p (" + describe(stream) + ")";
-            return quality + "p streams " + describeStreams(qualityStreams)
-                    + " are ruled out by the device or server checks. The app picked " + picked;
-        });
+            if (!qualityStreams.isEmpty()) {
+                Logger.printDebug(() -> {
+                    String picked = stream == null
+                            ? "no stream"
+                            : qualityOf(stream) + "p (" + describe(stream) + ")";
+                    return quality + "p streams " + describeStreams(qualityStreams)
+                            + " are ruled out by the device or server checks. The app picked " + picked;
+                });
 
-        final boolean isFullHd = quality == FULL_HD_HEIGHT;
-        final boolean isForced = isFullHd
-                ? SharedYouTubeSettings.DOWNLOAD_FORCE_1080P.get()
-                : quality > FULL_HD_HEIGHT && SharedYouTubeSettings.DOWNLOAD_FORCE_4K.get();
-        if (!isForced || quality > maxHeight) {
-            return stream;
-        }
-
-        if (isFullHd) {
-            // The app checks the decoder of only one codec, such as an AV1 decoder that stops at 720p,
-            // while the device can decode 1080p with another codec.
-            qualityStreams.removeIf(formatStream -> !canDecode(formatStream));
-            if (qualityStreams.isEmpty()) {
-                Logger.printDebug(() -> "The device cannot decode any " + quality + "p stream");
-                return stream;
+                final boolean isFullHd = quality == FULL_HD_HEIGHT;
+                final boolean isForced = isFullHd
+                        ? SharedYouTubeSettings.DOWNLOAD_FORCE_1080P.get()
+                        : quality > FULL_HD_HEIGHT && SharedYouTubeSettings.DOWNLOAD_FORCE_4K.get();
+                if (isForced && quality <= maxHeight) {
+                    if (isFullHd) {
+                        // Keep the existing device check for the regular forced VP9/AVC fallback.
+                        qualityStreams.removeIf(formatStream -> !canDecode(formatStream));
+                    }
+                    if (!qualityStreams.isEmpty()) {
+                        selected = preferredStream(qualityStreams, isFullHd ? null : stream);
+                        Logger.printDebug(() -> "Forcing " + quality + "p stream: " + describe(selected));
+                    }
+                }
             }
         }
 
-        // The codec the app picked is the one that is ruled out for 1080p.
-        FormatStreamInterface forcedStream = preferredStream(qualityStreams, isFullHd ? null : stream);
-        Logger.printDebug(() -> "Forcing " + quality + "p stream: " + describe(forcedStream));
-        return forcedStream;
+        return preferAv1Stream(quality, streamingData, selected);
+    }
+
+    /**
+     * Prefer the AV1 stream only when it fits the capability data YouTube generated for this
+     * device. If no AV1 capability has been observed yet, use a conservative 1080p/30 FPS limit.
+     * The capability settings are intentionally retained when a later request omits AV1.
+     */
+    @Nullable
+    private static FormatStreamInterface preferAv1Stream(int quality, StreamingDataInterface streamingData,
+                                                         @Nullable FormatStreamInterface selected) {
+        if (quality <= 0 || !SharedYouTubeSettings.DOWNLOAD_PREFER_AV1.get()) {
+            return selected;
+        }
+
+        String selectedCodec = selected == null ? "" : codecOf(selected);
+        if (selectedCodec.startsWith("av01") || isHdrCodec(selectedCodec)) {
+            return selected;
+        }
+
+        final int maxWidth = SharedYouTubeSettings.DOWNLOAD_AV1_MAX_WIDTH.get();
+        final int maxHeight = SharedYouTubeSettings.DOWNLOAD_AV1_MAX_HEIGHT.get();
+        final int maxFps = SharedYouTubeSettings.DOWNLOAD_AV1_MAX_FPS.get();
+        final boolean hasCapabilities = maxWidth > 0 && maxHeight > 0;
+        final boolean highFrameRate = selected != null
+                && HIGH_FRAME_RATE_ITAGS.contains(selected.patch_getItag());
+
+        for (FormatStreamInterface candidate : streamingData.patch_getFormatStreams()) {
+            String codec = codecOf(candidate);
+            if (!isVideo(candidate) || qualityOf(candidate) != quality
+                    || !codec.startsWith("av01") || isHdrCodec(codec)) {
+                continue;
+            }
+
+            final boolean withinLimits;
+            if (hasCapabilities) {
+                withinLimits = candidate.patch_getWidth() <= maxWidth
+                        && candidate.patch_getHeight() <= maxHeight
+                        && (!highFrameRate || maxFps <= 0 || maxFps >= 60);
+            } else {
+                // Before YouTube's capability data is available, avoid high frame-rate AV1
+                // and stay within the tested 1080p range.
+                withinLimits = quality <= FULL_HD_HEIGHT && !highFrameRate
+                        && candidate.patch_getHeight() <= FULL_HD_HEIGHT;
+            }
+
+            if (withinLimits) {
+                Logger.printDebug(() -> "Preferring AV1 stream within YouTube device capabilities: "
+                        + describe(candidate) + ", max " + maxWidth + "x" + maxHeight
+                        + "@" + maxFps + "fps");
+                return candidate;
+            }
+        }
+        return selected;
     }
 
     private static boolean isVideo(FormatStreamInterface stream) {
