@@ -17,6 +17,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.shared.misc.litho.context.conversionContextClassDef
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -195,6 +196,25 @@ internal object ComponentTreeUpdateStateFingerprint : Fingerprint(
 )
 
 /**
+ * Creates the component of a collection, such as a horizontal shelf. The server sets how the height
+ * of a horizontal collection is found. YouTube 21.15+ can use the height of the first item.
+ */
+internal object CollectionComponentFingerprint : Fingerprint(
+    strings = listOf("Span count should be at least 1 for GridCollectionLayout. Provided 0"),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = { conversionContextClassDef.type }
+        ),
+        // Scroll direction of the collection.
+        methodCall(opcode = Opcode.INVOKE_INTERFACE, returnType = "I", parameters = listOf()),
+        // How the height is found.
+        methodCall(opcode = Opcode.INVOKE_INTERFACE, returnType = "I", parameters = listOf()),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
+    )
+)
+
+/**
  * Sets the Litho configuration from the A/B flags, such as the layout threads.
  */
 internal object LithoConfigurationFeatureFlagsFingerprint : Fingerprint(
@@ -202,5 +222,37 @@ internal object LithoConfigurationFeatureFlagsFingerprint : Fingerprint(
     filters = listOf(
         literal(LAYOUTS_ON_MAIN_THREAD_FLAG),
         literal(INTERRUPTIBLE_LAYOUTS_FLAG)
+    )
+)
+
+/**
+ * Component of the light that is shown over a pressed button, such as the buttons of the playback speed menu.
+ * YouTube 21.34+ on Android 13+, for the users of an A/B test.
+ */
+private object PressLightComponentFingerprint : Fingerprint(
+    name = "<init>",
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        string("Neon")
+    )
+)
+
+/**
+ * Called when the view of the light is mounted. Sets the touch listener that turns on the light.
+ */
+internal object PressLightMountFingerprint : Fingerprint(
+    classFingerprint = PressLightComponentFingerprint,
+    returnType = "V",
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            name = "<init>",
+            parameters = listOf("Ljava/lang/Object;", "I")
+        ),
+        methodCall(
+            smali = $$"Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V",
+            location = MatchAfterImmediately()
+        )
     )
 )
