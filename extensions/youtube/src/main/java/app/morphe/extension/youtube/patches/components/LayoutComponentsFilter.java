@@ -368,8 +368,8 @@ public final class LayoutComponentsFilter extends Filter {
      * Template of the title of the watch page, with the line below it,
      * such as "@channel  1.2M views  30K likes  3d ago  ...more".
      */
-    private static final String VIDEO_METADATA_TEMPLATE = "video_metadata.e";
-    private static final int VIDEO_METADATA_SUBTITLE_FIELD = 1017;
+    static final String VIDEO_METADATA_TEMPLATE = "video_metadata.e";
+    static final int VIDEO_METADATA_SUBTITLE_FIELD = 1017;
     /**
      * View count of the line: the key of the count that the app updates, such as the viewers of a live stream,
      * the text, the length of the text, and the content description.
@@ -378,7 +378,7 @@ public final class LayoutComponentsFilter extends Filter {
     /**
      * Like count of the line for each like state. It is only shown with the text of every state.
      */
-    private static final int[] SUBTITLE_LIKE_COUNT_FIELDS = {32, 33, 34};
+    static final int[] SUBTITLE_LIKE_COUNT_FIELDS = {32, 33, 34};
     /**
      * Date of the line, the length of its text, and the key of the date that the app updates.
      */
@@ -705,6 +705,16 @@ public final class LayoutComponentsFilter extends Filter {
                         Settings.HIDE_ACCOUNT_MENU_WATCH_LATER,
                         "/youtube/app_shell/clock_background",
                         "/playlist?list=WL"
+                ),
+                new ByteArrayFilterGroup(
+                        Settings.HIDE_ACCOUNT_MENU_YOUR_VIDEOS,
+                        "FEOAD",
+                        "yt_outline_experimental_video_black_248"
+                ),
+                new ByteArrayFilterGroup(
+                        Settings.HIDE_PLAYABLES,
+                        "FEmini_apps_saved",
+                        "yt_outline_experimental_playables_black_248"
                 )
         );
 
@@ -1630,12 +1640,15 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == postsShelf) {
-            // The setting is of the channel page and is on by default, while the posts
-            // of the Subscriptions tab, which can also be in a shelf, have their own setting.
+            // The setting is of the channel page and is on by default, while the posts of the home feed
+            // and of the Subscriptions tab, which can also be in a shelf, have their own settings.
             // RenderNext only has the root. The element is then drawn with Litho, and hidden there.
+            final WatchedVideoFilter.Screen page = WatchedVideoFilter.getCurrentPage(contextInterface);
             return RenderNextElementsPatch.isRenderNextContext(contextInterface)
-                    || WatchedVideoFilter.getCurrentPage(contextInterface) != WatchedVideoFilter.Screen.SUBSCRIPTIONS
-                    || Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get();
+                    || (page == WatchedVideoFilter.Screen.HOME
+                            ? Settings.HIDE_COMMUNITY_POSTS_HOME.get()
+                            : page != WatchedVideoFilter.Screen.SUBSCRIPTIONS
+                                    || Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get());
         }
 
         // This identifier is used not only in players but also in search results: Until 2024, medical
@@ -2043,15 +2056,7 @@ public final class LayoutComponentsFilter extends Filter {
      * @return If the line below the title of the watch page had a view count, which was removed.
      */
     private static boolean removeSubtitleViewCount(List<ProtoNode> subtitle) {
-        boolean modified = false;
-        for (int field : SUBTITLE_VIEW_COUNT_FIELDS) {
-            ProtoNode viewCount = ProtoNode.field(subtitle, field);
-            if (viewCount != null) {
-                viewCount.remove();
-                modified = true;
-            }
-        }
-        if (!modified) {
+        if (!ProtoNode.removeFields(subtitle, SUBTITLE_VIEW_COUNT_FIELDS)) {
             return false;
         }
 
