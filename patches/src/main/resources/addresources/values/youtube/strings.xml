@@ -185,6 +185,8 @@ Requires logging in with your Discord account"</string>
 
     <!-- interaction.downloads.downloadsPatch -->
     <string name="morphe_download_force_4k_summary">Offers 1440p and 4K downloads even if YouTube decides this device cannot play them</string>
+    <string name="morphe_download_prefer_av1_title">Prefer AV1 downloads</string>
+    <string name="morphe_download_prefer_av1_summary">Uses AV1 only when YouTube declares that the device supports the video's resolution and frame rate. If off, downloads use the stream selected by YouTube</string>
     <string name="morphe_download_audio_language_title">Preferred download audio language</string>
     <string name="morphe_download_audio_language_summary">Videos without an audio track in this language save the default track</string>
     <string name="morphe_download_audio_language_summary_default">Downloads save the default audio track of the video</string>
