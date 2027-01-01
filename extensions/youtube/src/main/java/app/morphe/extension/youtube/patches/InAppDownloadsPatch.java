@@ -51,8 +51,8 @@ import app.morphe.extension.shared.innertube.Offline.PlaylistDownloadButtonViewM
 import app.morphe.extension.shared.innertube.Offline.PlaylistDownloadStatusEntityId;
 import app.morphe.extension.shared.patches.BaseInAppDownloadsPatch;
 import app.morphe.extension.shared.patches.DownloadMode;
+import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.settings.Setting;
-import app.morphe.extension.shared.settings.Setting.IntegerSetting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.ExternalDownloaderPreference.ExternalDownloaderAvailability;
 import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
