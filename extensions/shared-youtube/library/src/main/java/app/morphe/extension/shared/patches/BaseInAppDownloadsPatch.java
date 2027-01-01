@@ -20,15 +20,19 @@ import com.google.protobuf.ByteString;
 import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.MessageLite;
 
+import dalvik.system.BaseDexClassLoader;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiConsumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.Offline.OfflineCaptionTrack;
 import app.morphe.extension.shared.innertube.Offline.OfflineCaptionTracklist;
 import app.morphe.extension.shared.innertube.Offline.OfflineCaptions;
@@ -169,6 +173,12 @@ public class BaseInAppDownloadsPatch {
      * the app picked for the other qualities. AV1 is last, as the fewest devices can decode it.
      */
     private static final String[] FORCED_STREAM_CODECS = {"vp9", "vp09", "avc1", "av01"};
+
+    /**
+     * Itags of the AVC and VP9 streams with more than 30 FPS. The AV1 itags
+     * are the same for every frame rate, so the frame rate is known from the selected stream.
+     */
+    private static final Set<Integer> HIGH_FRAME_RATE_ITAGS = Set.of(298, 299, 302, 303, 304, 305, 308, 315);
 
     /**
      * Same as MediaFormat.MIMETYPE_VIDEO_AV1, which is only available with Android 10 and newer.
@@ -324,7 +334,8 @@ public class BaseInAppDownloadsPatch {
         }
         FormatStreamInterface languageStream = selectLanguageAudioStream(audioStream, streamingData);
         try {
-            if (videoStream == null || isWebm(languageStream) == isWebm(videoStream)) {
+            if (videoStream == null || isWebm(languageStream) == isWebm(videoStream)
+                    || isOpusKeptWithAv1(videoStream)) {
                 return languageStream;
             }
 
@@ -347,6 +358,16 @@ public class BaseInAppDownloadsPatch {
             Logger.printException(() -> "selectDownloadAudioStream failure", ex);
             return languageStream;
         }
+    }
+
+    /**
+     * @return If the audio stream the app picked is saved with the AV1 video, even if it is
+     *         in the other container and the export of the download is then two files.
+     */
+    private static boolean isOpusKeptWithAv1(FormatStreamInterface videoStream) {
+        return SharedYouTubeSettings.DOWNLOAD_PREFER_AV1.get()
+                && SharedYouTubeSettings.DOWNLOAD_AV1_KEEP_OPUS.get()
+                && codecOf(videoStream).startsWith("av01");
     }
 
     /**
@@ -427,13 +448,91 @@ public class BaseInAppDownloadsPatch {
 
     /**
      * @param stream Video stream the app picked, or null.
-     * @return A stream of the quality if the app picked none, and the quality is forced,
-     *         otherwise the stream the app picked.
+     * @return The video stream a download of the quality saves, or null.
      */
     @Nullable
     protected static FormatStreamInterface getDownloadVideoStream(int quality, int maxHeight,
                                                                   StreamingDataInterface streamingData,
                                                                   @Nullable FormatStreamInterface stream) {
+        return preferAv1Stream(quality, streamingData,
+                getForcedVideoStream(quality, maxHeight, streamingData, stream));
+    }
+
+    /**
+     * The device checks of the app can rule out AV1 for downloads, even though the app
+     * declares to the server it can play it.
+     *
+     * @return With 'Smart AV1 download', the AV1 stream of the same quality as the selected stream,
+     *         if the device can play it. Otherwise the selected stream.
+     */
+    @Nullable
+    private static FormatStreamInterface preferAv1Stream(int quality, StreamingDataInterface streamingData,
+                                                         @Nullable FormatStreamInterface selected) {
+        // A quality of 0 is audio only, which saves no video stream.
+        if (quality <= 0 || selected == null || !isInAppDownloadMode()
+                || !SharedYouTubeSettings.DOWNLOAD_PREFER_AV1.get()) {
+            return selected;
+        }
+
+        // The quality of the selected stream, so the app can still drop a quality of the picker
+        // that saves the same video as a lower one.
+        final int selectedQuality = qualityOf(selected);
+        String selectedCodec = codecOf(selected);
+        if (selectedQuality <= 0 || selectedCodec.startsWith("av01") || isHdrCodec(selectedCodec)) {
+            return selected;
+        }
+
+        for (FormatStreamInterface formatStream : streamingData.patch_getFormatStreams()) {
+            String codec = codecOf(formatStream);
+            if (isVideo(formatStream) && qualityOf(formatStream) == selectedQuality
+                    && codec.startsWith("av01") && !isHdrCodec(codec)
+                    && canPlayAv1(formatStream, selected)) {
+                Logger.printDebug(() -> "Preferring AV1 stream: " + describe(formatStream));
+                return formatStream;
+            }
+        }
+        return selected;
+    }
+
+    /**
+     * @param av1Stream   AV1 stream of the video.
+     * @param otherStream Stream of the same quality in another codec. The AV1 itags are the same
+     *                    for every frame rate, so the frame rate is known from this stream.
+     */
+    private static boolean canPlayAv1(FormatStreamInterface av1Stream, FormatStreamInterface otherStream) {
+        final boolean highFrameRate = HIGH_FRAME_RATE_ITAGS.contains(otherStream.patch_getItag());
+        final int maxWidth = SharedYouTubeSettings.DOWNLOAD_AV1_MAX_WIDTH.get();
+        final int maxHeight = SharedYouTubeSettings.DOWNLOAD_AV1_MAX_HEIGHT.get();
+
+        if (maxWidth > 0 && maxHeight > 0) {
+            final int maxFps = SharedYouTubeSettings.DOWNLOAD_AV1_MAX_FPS.get();
+            return av1Stream.patch_getWidth() <= maxWidth && av1Stream.patch_getHeight() <= maxHeight
+                    && (!highFrameRate || maxFps == 0 || maxFps >= 60);
+        }
+
+        // What the app can play is not yet known.
+        return !highFrameRate && qualityOf(av1Stream) <= FULL_HD_HEIGHT
+                && (canDecode(av1Stream) || hasAppAv1Decoder());
+    }
+
+    /**
+     * @return If the app includes its own dav1d AV1 decoder.
+     */
+    private static boolean hasAppAv1Decoder() {
+        ClassLoader classLoader = Utils.getContext().getClassLoader();
+        return classLoader instanceof BaseDexClassLoader dexClassLoader
+                && dexClassLoader.findLibrary("dav1dJNI") != null;
+    }
+
+    /**
+     * @param stream Video stream the app picked, or null.
+     * @return A stream of the quality if the app picked none, and the quality is forced,
+     *         otherwise the stream the app picked.
+     */
+    @Nullable
+    private static FormatStreamInterface getForcedVideoStream(int quality, int maxHeight,
+                                                              StreamingDataInterface streamingData,
+                                                              @Nullable FormatStreamInterface stream) {
         // A quality of 0 is audio only, which saves no video stream.
         if (quality <= 0 || !isInAppDownloadMode()) {
             return stream;

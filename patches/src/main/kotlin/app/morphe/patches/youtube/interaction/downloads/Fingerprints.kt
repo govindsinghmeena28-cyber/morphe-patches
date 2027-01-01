@@ -793,3 +793,13 @@ internal object DownloadTransferStreamsFingerprint : Fingerprint(
         string("Stream pair could not be found.")
     )
 )
+
+/**
+ * Builds what the device can play, which is sent with the server requests.
+ */
+internal object MediaCapabilitiesBuilderFingerprint : Fingerprint(
+    returnType = $$"Lcom/google/android/apps/youtube/proto/streaming/MediaCapabilitiesOuterClass$MediaCapabilities;",
+    filters = listOf(
+        string("PlayerConfig is null.")
+    )
+)

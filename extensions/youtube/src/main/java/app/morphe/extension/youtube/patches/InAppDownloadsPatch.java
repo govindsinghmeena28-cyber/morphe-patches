@@ -52,8 +52,12 @@ import app.morphe.extension.shared.innertube.Offline.PlaylistDownloadStatusEntit
 import app.morphe.extension.shared.patches.BaseInAppDownloadsPatch;
 import app.morphe.extension.shared.patches.DownloadMode;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.settings.Setting.IntegerSetting;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.ExternalDownloaderPreference.ExternalDownloaderAvailability;
 import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
+import app.morphe.extension.youtube.innertube.ClientAbrStateOuterClass.MediaCapabilities;
+import app.morphe.extension.youtube.innertube.ClientAbrStateOuterClass.VideoFormatCapability;
 import app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch;
 import app.morphe.extension.youtube.patches.utils.EntityKeys;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
@@ -64,6 +68,43 @@ import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings("unused")
 public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
+
+    /** Number of the AV1 codec in the video format capabilities. */
+    private static final int AV1_CODEC = 8;
+
+    /**
+     * Injection point.
+     * <p>
+     * Called every time the app builds what the device can play, which it sends with its server requests,
+     * so it is known before any video is played.
+     */
+    public static void setMediaCapabilities(@Nullable MessageLite mediaCapabilities) {
+        try {
+            if (mediaCapabilities == null) {
+                return;
+            }
+            for (VideoFormatCapability capability : MediaCapabilities.parseFrom(
+                    mediaCapabilities.toByteArray()).getVideoFormatCapabilitiesList()) {
+                // Some requests declare no AV1 at all, so only a declared AV1 size is saved.
+                if (capability.getCodec() != AV1_CODEC
+                        || capability.getMaxWidth() <= 0 || capability.getMaxHeight() <= 0) {
+                    continue;
+                }
+                saveIfChanged(SharedYouTubeSettings.DOWNLOAD_AV1_MAX_WIDTH, capability.getMaxWidth());
+                saveIfChanged(SharedYouTubeSettings.DOWNLOAD_AV1_MAX_HEIGHT, capability.getMaxHeight());
+                saveIfChanged(SharedYouTubeSettings.DOWNLOAD_AV1_MAX_FPS, capability.getMaxFramerate());
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setMediaCapabilities failure", ex);
+        }
+    }
+
+    private static void saveIfChanged(IntegerSetting setting, int value) {
+        if (setting.get() != value) {
+            Logger.printDebug(() -> "Saving " + setting.key + ": " + value);
+            setting.save(value);
+        }
+    }
 
     /** Injection point. Let the native downloader save the preferred translation alongside the source. */
     @Nullable
