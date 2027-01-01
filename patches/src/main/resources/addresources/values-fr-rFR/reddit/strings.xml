@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Dépoli</string>
   <string name="morphe_post_card_buttons_entry_clear">Effacé</string>
   <string name="morphe_post_card_buttons_entry_color">Couleur</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Aperçu des formes et des titres</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Style des coins</string>
+  <string name="morphe_corner_style_summary">À quel point les boîtes, les images, les panneaux et les menus sont arrondis. Les cercles et les boutons en forme de pilule restent inchangés</string>
+  <string name="morphe_corner_style_entry_reddit">Par défaut Reddit</string>
+  <string name="morphe_corner_style_entry_rounder">Arrondi</string>
+  <string name="morphe_corner_style_entry_expressive">Expressif</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Forme de l\'avatar</string>
+  <string name="morphe_avatar_shape_summary">Forme des photos de profil rondes des utilisateurs et de la communauté</string>
+  <string name="morphe_avatar_shape_entry_reddit">Par défaut Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Carré arrondi</string>
+  <string name="morphe_avatar_shape_entry_square">Carré</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Style du titre</string>
+  <string name="morphe_title_style_summary">Taille et épaisseur des titres de page et des en-têtes. Les titres des publications restent inchangés</string>
+  <string name="morphe_title_style_entry_reddit">Par défaut Reddit</string>
+  <string name="morphe_title_style_entry_larger">Plus grand</string>
+  <string name="morphe_title_style_entry_expressive">Expressif</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatars en haute qualité</string>
   <string name="morphe_high_quality_avatars_summary">Affiche les avatars des utilisateurs en pleine résolution</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Largeur</string>
   <string name="morphe_glass_navigation_bar_width_summary">Largeur de la barre de navigation et de ses boutons sur les téléphones</string>
   <string name="morphe_navigation_bar_preview">Aperçu de la barre de navigation</string>
+  <string name="morphe_top_bar_preview_home">Aperçu de la barre supérieure</string>
+  <string name="morphe_top_bar_preview_scrolling">Aperçu de la barre d\'état</string>
+  <string name="morphe_top_bar_preview_community">Aperçu d\'un en-tête de communauté</string>
+  <string name="morphe_home_tabs_preview">Aperçu des onglets du flux d\'accueil</string>
+  <string name="morphe_search_bar_preview">Aperçu de la barre de recherche</string>
+  <string name="morphe_home_tab_for_you">Pour toi</string>
+  <string name="morphe_home_tab_following">Suivies</string>
+  <string name="morphe_search_bar_preview_ask">Demander</string>
+  <string name="morphe_post_buttons_preview">Aperçu des boutons de publication</string>
+  <string name="morphe_post_details_preview">Aperçu des publications dans le flux</string>
+  <string name="morphe_comment_preview">Aperçu des commentaires</string>
+  <string name="morphe_preview_flair">Flair</string>
+  <string name="morphe_preview_views">1,2k vues</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Toujours afficher \'Masquer\'</string>
   <string name="morphe_always_show_hide_summary">Affiche \'Masquer\' dans le menu des publications du flux, même lorsque Reddit affiche des options de recommandation telles que \'Afficher moins de publications comme celle-ci\'</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Affiche un bouton \'Créer une publication\' dans les communautés lorsque \'Créer\' est supprimé de la barre de navigation</string>
   <string name="morphe_subreddit_create_button_label">Créer une publication</string>
   <string name="morphe_subreddit_create_button_description">Créer une publication dans r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Masquer la section \'D\'autres personnes recherchent également\'</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Masque la section \'D\'autres personnes recherchent également\' des résultats de recherche</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Masquer les suggestions de recherche \'Pour toi\'</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Masque la section \'Pour toi\' lors de l\'ouverture de la recherche</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Masquer les publications épinglées</string>
   <string name="morphe_hide_pinned_posts_summary">Masque les publications épinglées dans les flux de subreddit</string>
@@ -489,10 +524,20 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Enregistrer</string>
   <string name="morphe_quick_button_entry_follow">Suivre la publication</string>
   <string name="morphe_quick_button_entry_hide">Masquer</string>
-  <string name="morphe_quick_buttons_action_failed">Impossible d\'exécuter cette action. Essayez le bouton \'Partager\'.</string>
+  <string name="morphe_quick_buttons_action_failed">Impossible d\'exécuter cette action. Essayez le bouton \'Partager\'</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Désactiver le pop-up de capture d\'écran</string>
   <string name="morphe_disable_screenshot_popup_summary">Désactive le pop-up qui apparaît lors de la capture d\'écran</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Hauteur de la barre de recherche de l\'accueil</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (par défaut)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Contour de la barre de recherche de l\'accueil</string>
+  <string name="morphe_search_bar_outline_entry_original">Original</string>
+  <string name="morphe_search_bar_outline_entry_gray">Gris</string>
+  <string name="morphe_search_bar_outline_entry_theme">Accentuation du thème (gris si aucune couleur d\'accentuation n\'est définie)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Masquer le logo de la barre de recherche</string>
   <string name="morphe_hide_search_bar_logo_summary">Masque le logo Reddit dans la barre de recherche</string>
@@ -513,7 +558,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Masquer l\'étagère \'Lancer une communauté\'</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Limite des communautés récemment visitées</string>
-  <string name="morphe_recently_visited_limit_summary">Choisissez le nombre de communautés à conserver (%1$s–%2$s). Si vous réduisez cette limite, Reddit supprimera les entrées les plus anciennes lors de votre prochaine visite d\'une communauté</string>
+  <string name="morphe_recently_visited_limit_summary">Choisissez le nombre de communautés à conserver (%1$s-%2$s). Si vous réduisez cette limite, Reddit supprimera les entrées les plus anciennes lors de votre prochaine visite d\'une communauté</string>
   <string name="morphe_recently_visited_limit_invalid">Entrez un nombre entier compris entre %1$s et %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Afficher les paramètres de Morphe</string>
@@ -555,7 +600,7 @@ Second \"item\" text"</string>
   <string name="morphe_permanently_disable_nsfw_summary">Désactive le contenu NSFW et les résultats de recherche NSFW pour tous les comptes et la navigation anonyme. Cette action est irréversible</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Le contenu NSFW et les résultats de recherche NSFW seront désactivés pour tous les comptes et la navigation anonyme.
 
-Ceci ne peut pas être désactivé dans l'application. Seul l'effacement des données de l'application permet d'annuler cela."</string>
+Ceci ne peut pas être désactivé dans l'application. Seul l'effacement des données de l'application permet d'annuler cela"</string>
   <string name="morphe_nsfw_blocked_title">Le contenu NSFW est définitivement désactivé</string>
   <string name="morphe_nsfw_blocked_message">Ce contenu est indisponible car le contenu NSFW est définitivement désactivé</string>
   <string name="morphe_remove_nsfw_dialog_title">Supprimer la boîte de dialogue d\'avertissement NSFW</string>
@@ -571,7 +616,7 @@ Ceci ne peut pas être désactivé dans l'application. Seul l'effacement des don
   <string name="morphe_tablet_grid_columns_entry_auto">Auto (2 colonnes sur les petites tablettes, 3 sur les écrans plus larges)</string>
   <string name="morphe_tablet_grid_columns_entry_two">2 colonnes</string>
   <string name="morphe_tablet_grid_columns_entry_three">3 colonnes</string>
-  <string name="morphe_tablet_grid_feed_title">Flux en grille sur tablette</string>
+  <string name="morphe_tablet_grid_feed_title">Flux en grille sur les tablettes</string>
   <string name="morphe_tablet_grid_feed_summary_on">Les flux sont affichés sous forme de grille sur les tablettes. Les téléphones restent inchangés</string>
   <string name="morphe_tablet_grid_feed_summary_off">Les flux sont affichés sous forme de liste</string>
   <!-- layout.theme.themePatch -->
@@ -609,9 +654,9 @@ Ceci ne peut pas être désactivé dans l'application. Seul l'effacement des don
   <string name="morphe_theme_entry_light_orange">Orange clair</string>
   <string name="morphe_theme_entry_light_red">Rouge clair</string>
   <string name="morphe_theme_accent_title">Couleur d\'accentuation</string>
-  <string name="morphe_theme_accent_summary">Liens, temps forts, upvotes et boutons pleins</string>
+  <string name="morphe_theme_accent_summary">Liens, temps forts et boutons pleins</string>
   <string name="morphe_theme_accent_color_title">Couleur d\'accentuation personnalisée</string>
-  <string name="morphe_theme_accent_color_summary">Couleur des liens, des temps forts, du bouton upvote orange et des boutons pleins</string>
+  <string name="morphe_theme_accent_color_summary">Couleur des liens, des temps forts et des boutons pleins</string>
   <string name="morphe_theme_dark_title">Thème sombre : arrière-plan principal</string>
   <string name="morphe_theme_dark_ai_hint">Changer la couleur d\'arrière-plan en mode sombre, y compris le noir pur AMOLED ou Catppuccin</string>
   <string name="morphe_theme_dark_summary">Panneau de publication, publications et commentaires</string>
@@ -639,6 +684,8 @@ Ceci ne peut pas être désactivé dans l'application. Seul l'effacement des don
   <string name="morphe_theme_light_secondary_color_summary">Champ de recherche, boutons et encadrés en relief du thème clair</string>
   <string name="morphe_theme_logo_title">Colorer le logo Reddit</string>
   <string name="morphe_theme_logo_summary">Le logo Reddit utilise la couleur d\'accentuation au lieu de l\'orange. Avec une couleur d\'accentuation personnalisée, il utilise la couleur principale de votre fond d\'écran</string>
+  <string name="morphe_theme_upvote_title">Couleur des upvotes</string>
+  <string name="morphe_theme_upvote_summary">Les upvotes utilisent la couleur d\'accentuation au lieu de l\'orange</string>
   <string name="morphe_theme_cards_title">Thèmes</string>
   <string name="morphe_theme_cards_hint">Un seul appui définit toutes les couleurs</string>
   <string name="morphe_theme_card_theme">%s theme</string>
@@ -658,7 +705,7 @@ Ceci ne peut pas être désactivé dans l'application. Seul l'effacement des don
   <string name="morphe_theme_role_canvas_hint">Barre supérieure, onglets et zone autour des publications</string>
   <string name="morphe_theme_role_background_hint">Le panneau de publication, les publications et les commentaires</string>
   <string name="morphe_theme_role_boxes_hint">Images, avatars, icônes des communautés et champs remplis</string>
-  <string name="morphe_theme_role_accent_hint">Liens, Rejoindre, upvote et l\'onglet sélectionné</string>
+  <string name="morphe_theme_role_accent_hint">Liens, Rejoindre et l\'onglet sélectionné</string>
   <string name="morphe_theme_picker_both">%s · clair et sombre</string>
   <string name="morphe_theme_picker_light">%s · clair</string>
   <string name="morphe_theme_picker_dark">%s · sombre</string>
@@ -672,11 +719,11 @@ Ceci ne peut pas être désactivé dans l'application. Seul l'effacement des don
   <string name="morphe_theme_contrast_bad_boxes">! Le texte risque d\'être difficile à lire (%s:1). L\'application conserve la couleur de Reddit à cet endroit</string>
   <string name="morphe_theme_reset_all">Réinitialiser toutes les couleurs</string>
   <string name="morphe_theme_reset_all_title">Réinitialiser toutes les couleurs ?</string>
-  <string name="morphe_theme_reset_all_message">Toutes les couleurs du thème reviennent à celles de Reddit. Le logo et les paramètres de police reste.</string>
+  <string name="morphe_theme_reset_all_message">Toutes les couleurs du thème reviennent à celles de Reddit. Le logo et les paramètres de police reste</string>
   <string name="morphe_theme_apply">Appliquer</string>
   <string name="morphe_theme_apply_hint">Redémarrez Reddit pour utiliser les nouvelles couleurs</string>
   <string name="morphe_theme_advanced_colors_title">Couleurs avancées</string>
-  <string name="morphe_theme_advanced_colors_summary">Chaque couleur individuellement, l\'intensité de Material You et le bouton du fond d\'écran.</string>
+  <string name="morphe_theme_advanced_colors_summary">Chaque couleur individuellement, l\'intensité de Material You et le bouton du fond d\'écran</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Masquer les étagères \'Tendance\'</string>
   <string name="morphe_hide_trending_shelves_summary">Masque les étagères \'Tendance\' dans le flux et les suggestions de recherche</string>
@@ -841,24 +888,26 @@ Ceci ne peut pas être désactivé dans l'application. Seul l'effacement des don
   <string name="morphe_redgifs_hd_summary">Lit la vidéo Redgifs en HD. Les vidéos HD sont plus volumineuses et peuvent se mettre en pause pendant le chargement</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Barre latérale</string>
-  <string name="morphe_navigation_sidebar_screen_summary">Paramètres de Morphe, flux personnalisés et sections masquées</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Paramètres de Morphe, \'Flux personnalisés\' et étagères masquées</string>
   <string name="morphe_screen_filters_title">Filtres</string>
   <string name="morphe_about_summary">Version de patch et liens officiels</string>
   <string name="morphe_ads_and_filters_screen_title">Publicités et filtres</string>
-  <string name="morphe_ads_screen_summary">Publicités, filtres de contenu, publications consultées et contenu sensible</string>
+  <string name="morphe_ads_screen_summary">Publicités, filtres de contenu, publications vues et contenu sensible</string>
   <string name="morphe_ads_section_mature_title">Contenu sensible</string>
   <string name="morphe_appearance_screen_title">Apparence</string>
   <string name="morphe_appearance_section_fonts_title">Polices et texte</string>
   <string name="morphe_appearance_section_icons_title">Icônes et avatars</string>
-  <string name="morphe_appearance_section_post_cards_title">Cartes de flux et de publications</string>
-  <string name="morphe_appearance_post_cards_screen_summary">Style des cartes, cartes arrondies, taille des médias et grille de tablette</string>
+  <string name="morphe_appearance_section_post_cards_title">Flux et cartes des publications</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Style des cartes, coins arrondis, taille des médias et grille sur les tablettes</string>
+  <string name="morphe_appearance_section_shapes_title">Formes et texte</string>
+  <string name="morphe_appearance_shapes_screen_summary">Coins, avatars et titres</string>
   <string name="morphe_appearance_section_theme_title">Thème</string>
   <string name="morphe_appearance_theme_screen_summary">Thèmes, aperçu et couleurs</string>
   <string name="morphe_app_downgrade_dialog_message">"Cette installation de Reddit a été rétrogradée de &lt;/b&gt;%1$s&lt;b&gt; vers &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Les données d'une application d'une version plus récente ne fonctionnent pas avec les anciennes versions et l'application risque de ne pas fonctionner correctement.
 &lt;br/&gt;&lt;br/&gt;
-Pour utiliser une ancienne version, vous devez &lt;b&gt;désinstaller&lt;/b&gt; Reddit, puis installer l'ancienne version."</string>
+Pour utiliser une ancienne version, vous devez &lt;b&gt;désinstaller&lt;/b&gt; Reddit, puis installer l'ancienne version"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Ouvrir les informations de l\'application</string>
   <string name="morphe_app_downgrade_dialog_title">Rétrogradation non prise en charge</string>
   <string name="morphe_comments_screen_title">Commentaires</string>
@@ -867,12 +916,12 @@ Pour utiliser une ancienne version, vous devez &lt;b&gt;désinstaller&lt;/b&gt; 
   <string name="morphe_comments_section_display_title">Affichage</string>
   <string name="morphe_comments_section_replying_title">Réponses</string>
   <string name="morphe_feed_screen_title">Flux</string>
-  <string name="morphe_feed_screen_summary">Onglets d\'accueil, actualisation, défilement, sections et recherche</string>
+  <string name="morphe_feed_screen_summary">Onglets d\'accueil, actualisation, défilement, étagères et recherche</string>
   <string name="morphe_feed_section_refresh_title">Actualisation et défilement</string>
   <string name="morphe_feed_section_search_title">Rechercher</string>
   <string name="morphe_feed_section_shelves_title">Étagères et temps forts</string>
   <string name="morphe_feed_section_tabs_title">Onglets d\'accueil</string>
-  <string name="morphe_general_screen_summary">Thème, cartes de publications, polices, icône de l\'application, écran et fenêtres contextuelles</string>
+  <string name="morphe_general_screen_summary">Thème, cartes des publications, polices, icône de l\'application, écrans et pop-up</string>
   <string name="morphe_general_section_screen_title">Écran</string>
   <string name="morphe_general_section_popups_banners_title">Pop-up et bannières</string>
   <string name="morphe_google_signin_not_available_toast">La connexion avec Google n\'est pas disponible. Utilisez votre adresse e-mail pour vous connecter</string>
@@ -898,7 +947,7 @@ Pour utiliser une ancienne version, vous devez &lt;b&gt;désinstaller&lt;/b&gt; 
   <string name="morphe_posts_section_buttons_title">Boutons</string>
   <string name="morphe_posts_buttons_screen_summary">Masquer, remplacer et déplacer les boutons des publications</string>
   <string name="morphe_posts_section_details_title">Détails des publications</string>
-  <string name="morphe_posts_details_screen_summary">Noms d\'utilisateur, avatars, étiquettes, nombre de vues et texte des publications</string>
+  <string name="morphe_posts_details_screen_summary">Noms d\'utilisateur, avatars, flairs, nombre de vues et texte des publications</string>
   <string name="morphe_posts_section_gestures_title">Gestes et contrôles</string>
   <string name="morphe_posts_section_reading_title">Ouverture et lecture</string>
   <string name="reddit_privacy_policy">Politique de confidentialité de Reddit</string>

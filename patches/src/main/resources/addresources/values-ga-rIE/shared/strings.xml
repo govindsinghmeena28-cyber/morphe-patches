@@ -105,7 +105,7 @@ Tá sonraí príobháideacha cosúil le pasfhocal, agus níor cheart iad a roinn
   <string name="morphe_settings_copy_too_large_title">Socruithe ró-mhór le cóipeáil</string>
   <string name="morphe_settings_copy_too_large_message">"Tá do shocruithe ró-mhór le go bhféadfaidh méarchláir áirithe iad a chóipeáil, agus d’fhéadfadh cuid de na socruithe a bheith caillte.
 
-Easpórtáil na socruithe chuig comhad chun iad go léir a shábháil, nó déan cóip gan na socruithe is mó."</string>
+Easpórtáil na socruithe chuig comhad chun iad go léir a shábháil, nó déan cóip gan na socruithe is mó"</string>
   <string name="morphe_settings_copy_without_large">Cóipeáil gan an ceann is mó</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Socruithe cóipeáilte, gan na nithe seo a áireamh: %s</string>
@@ -244,11 +244,11 @@ D’imigh an t-iompar níos luaithe sa chuardach, mar sin d’fhéadfadh níos m
   <string name="microg_toast_not_installed_message">Níl MicroG suiteáilte. Suiteáil é.</string>
   <string name="microg_dialog_title">Gníomh ag teastáil</string>
   <string name="microg_dialog_old_microg_title">Tá MicroG nua riachtanach</string>
-  <string name="microg_dialog_old_microg_message">"Tá an feidhmchlár seo ag teastáil an MicroG nua anois, agus ní heiríonn sé níos mó leis an MicroG sean atá suite ag an gcúpla.
+  <string name="microg_dialog_old_microg_message">"Teastaíonn an MicroG nua ón bhfeidhmchlár seo anois, agus ní oibríonn sé níos mó leis an MicroG sean atá suiteáilte agat.
 
-Ní féidir leis an MicroG sean nuashonrú go dtí an leagan nua. Tapáil chun an suíomh Gréasáin a oscailt, ansin íoslaigh agus suiteáil an MicroG nua.
+Ní féidir leis an MicroG sean nuashonrú go dtí an leagan nua. Tapáil chun an suíomh Gréasáin a oscailt, ansin íoslódáil agus suiteáil an MicroG nua.
 
-Ná dírsealaigh an MicroG sean ar dtús, ionas go féidir do na cuntasaí a chóipeáil go dtí an MicroG nua"</string>
+Ná díshuiteáil an MicroG sean ar dtús, ionas go féidir do chuntais a chóipeáil go dtí an MicroG nua"</string>
   <string name="microg_dialog_outdated_message">"Tá do MicroG v%1$s as dáta agus d’fhéadfadh fadhbanna a bheith mar thoradh air.
 
 Déan MicroG a nuashonrú go dtí an leagan is déanaí, v%2$s, le do thoil."</string>
@@ -381,7 +381,7 @@ Más mian leat an taithí is saoire, ansin &lt;b&gt;díshuiteáil&lt;/b&gt; seo 
   <string name="morphe_settings_assistant_model_download_failed">Theip ar an íoslódáil. Seiceáil do nasc agus bain triail as arís</string>
   <string name="morphe_settings_assistant_model_no_space">Gan dóthain spáis stórála. Tá %s de spás saor ag teastáil don íoslódáil</string>
   <string name="morphe_settings_assistant_no_match">Ní féidir le Morphe é sin a dhéanamh go fóill</string>
-  <string name="morphe_settings_assistant_reason_match">Meaitseálann “%s”</string>
+  <string name="morphe_settings_assistant_reason_match">Meaitseálann \"%s\"</string>
   <string name="morphe_settings_assistant_linked_reason">Luaite ag %s thuas</string>
   <string name="morphe_settings_assistant_more">Socruithe eile a d’fhéadfadh cabhrú</string>
   <string name="morphe_settings_assistant_builtin_header">I socruithe %s féin</string>

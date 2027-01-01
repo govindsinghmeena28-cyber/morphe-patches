@@ -36,7 +36,7 @@ Second \"item\" text"</string>
   <string name="morphe_custom_font_selected_font">Избран шрифт - %s</string>
   <!-- font.finerTextSizePatch -->
   <string name="morphe_finer_text_size_title">По-прецизен размер на текста</string>
-  <string name="morphe_finer_text_size_summary">Настройки $→$ Достъпност $→$ Увеличаване на размера на текста варира от 85% до 200% с по-прецизни стъпки</string>
+  <string name="morphe_finer_text_size_summary">Настройки → Достъпност → Увеличаване на размера на текста варира от 85% до 200% с по-прецизни стъпки</string>
   <!-- font.forceSystemFontPatch -->
   <string name="morphe_force_system_font_title">Използване на системния шрифт</string>
   <string name="morphe_force_system_font_summary">Използвайте системния шрифт на устройството вместо Reddit Sans или Roboto. Активирането на тази опция също изключва персонализиран шрифт.</string>
@@ -85,7 +85,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Размазване на стека</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Колко карти в стека са размазани. 0 го изключва</string>
   <!-- layout.postcardstyle.postCardStylePatch -->
-  <string name="morphe_post_card_style_preview">Предварителбен преглед на публикацията</string>
+  <string name="morphe_post_card_style_preview">Предварителен преглед на публикацията</string>
   <string name="morphe_post_card_style_title">Стил на публикацията</string>
   <string name="morphe_post_card_style_summary">Как изглеждат публикациите със снимка, галерия или видео в фидовете</string>
   <string name="morphe_post_card_style_entry_reddit">Стандартен за Reddit</string>
@@ -97,6 +97,26 @@ Second \"item\" text"</string>
   <string name="morphe_post_card_buttons_entry_frosted">Матово</string>
   <string name="morphe_post_card_buttons_entry_clear">Прозрачно</string>
   <string name="morphe_post_card_buttons_entry_color">Цвят</string>
+  <!-- layout.shapes.customizeShapesAndTextPatch -->
+  <string name="morphe_shapes_preview">Предварително преглеждане на формите и заглавията</string>
+  <!-- layout.cornerstyle.cornerStylePatch -->
+  <string name="morphe_corner_style_title">Стил на ъглите</string>
+  <string name="morphe_corner_style_summary">Колко закръглени са кутиите, снимките, листовете и менютата. Кръговете и бутоните тип „хапче“ остават непроменени</string>
+  <string name="morphe_corner_style_entry_reddit">Стандартно за Reddit</string>
+  <string name="morphe_corner_style_entry_rounder">Закръглен</string>
+  <string name="morphe_corner_style_entry_expressive">Експресивен</string>
+  <!-- layout.avatarshape.avatarShapePatch -->
+  <string name="morphe_avatar_shape_title">Форма на аватар</string>
+  <string name="morphe_avatar_shape_summary">Форма на кръглите снимки на потребители и общности</string>
+  <string name="morphe_avatar_shape_entry_reddit">Стандартно за Reddit</string>
+  <string name="morphe_avatar_shape_entry_soft_square">Мек квадрат</string>
+  <string name="morphe_avatar_shape_entry_square">Квадрат</string>
+  <!-- layout.titlestyle.titleStylePatch -->
+  <string name="morphe_title_style_title">Стил на заглавията</string>
+  <string name="morphe_title_style_summary">Размер и тегло на заглавията на страниците и заглавните части. Заглавията на публикациите остават същите</string>
+  <string name="morphe_title_style_entry_reddit">Стандартно за Reddit</string>
+  <string name="morphe_title_style_entry_larger">По-голям</string>
+  <string name="morphe_title_style_entry_expressive">Експресивен</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари с високо качество</string>
   <string name="morphe_high_quality_avatars_summary">Показва потребителските аватари в пълна резолюция</string>
@@ -120,7 +140,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_blocked_comments_loading">Зареждане на скрит коментар</string>
   <string name="morphe_show_blocked_comments_dialog_title">Скрит коментар</string>
   <string name="morphe_show_blocked_comments_refresh">Опреснете публикацията, за да го видите на мястото му</string>
-  <string name="morphe_show_blocked_comments_not_found">Не беше намерен и без вашия вход. Коментарът е изтрит или не може да бъде съответстван</string>
+  <string name="morphe_show_blocked_comments_not_found">Не беше намерен и без вашия вход. Коментарът е изтрит или не може да бъде съпоставен</string>
   <string name="morphe_show_blocked_comments_failed">Коментарът не можа да бъде зареден. Опитайте отново по-късно</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Поддържане на лентата видима при скролиране</string>
@@ -139,10 +159,10 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_label_size_title">Размер на етикетите</string>
   <string name="morphe_navigation_label_size_summary">Размер на текста на имената на бутоните в навигационната лента. Имената, които не се побират, завършват на \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
-  <string name="morphe_collapse_all_comments_title">Бутон за своенване на всички коментари</string>
-  <string name="morphe_collapse_all_comments_summary">Показва бутон до броя на коментарите на публикация, който своенва или разгръща всички коментари</string>
+  <string name="morphe_collapse_all_comments_title">Бутон за свиване на всички коментари</string>
+  <string name="morphe_collapse_all_comments_summary">Показва бутон до броя на коментарите на публикация, който свива или разгръща всички коментари</string>
   <string name="morphe_collapse_all_comments_button">Свиване или разгръщане на всички коментари</string>
-  <string name="morphe_collapse_all_comments_scope_title">Какво своенва бутонът</string>
+  <string name="morphe_collapse_all_comments_scope_title">Какво свива бутонът</string>
   <string name="morphe_collapse_all_comments_scope_entry_top_comments">Топ коментари (скрива всички отговори)</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Отговори (топ коментарите остават разгърнати)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Отговори на отговори (директните отговори остават разгърнати)</string>
@@ -179,7 +199,7 @@ Second \"item\" text"</string>
   <string name="morphe_content_type_filter_entry_links">Връзки</string>
   <!-- layout.copytext.copyTextPatch -->
   <string name="morphe_copy_text_title">Копиране на текст</string>
-  <string name="morphe_copy_text_summary">Позволява selecting и копиране на текст в публикации и коментари</string>
+  <string name="morphe_copy_text_summary">Позволява избиране и копиране на текст в публикации и коментари</string>
   <!-- layout.doubletap.doubleTapUpvotePatch -->
   <string name="morphe_double_tap_upvote_title">Докоснете два пъти, за да гласувате „нагоре“</string>
   <string name="morphe_double_tap_upvote_summary">Докоснете два пъти публикация във фийда, за да гласувате „нагоре“ за нея. Еднократното докосване отваря публикацията малко по-късно, така че двете действия могат да бъдат различени</string>
@@ -193,8 +213,8 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_title">Запазване на позицията в потока</string>
   <string name="morphe_keep_feed_position_summary">Запазва позицията на потока след затваряне на публикация, изображение или видео, вместо да премества отворената публикация в началото</string>
   <!-- layout.feedscroll.feedFollowSwipePatch -->
-  <string name="morphe_feed_follows_swipe_title">Фийдът следва плъзнатите publicaciones</string>
-  <string name="morphe_feed_follows_swipe_summary">След плъзгане между публикациите, фийдът остава на последно viewing публикация вместо на първоначално отворената</string>
+  <string name="morphe_feed_follows_swipe_title">Фийдът следва плъзнатите публикации</string>
+  <string name="morphe_feed_follows_swipe_summary">След плъзгане между публикациите, фийдът остава на последно разглеждана публикация вместо на първоначално отворената</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Филтри за етикети</string>
   <string name="morphe_flair_filters_ai_hint">Блокирайте или заглушавайте публикации със специфични тагове на теми в subreddit</string>
@@ -208,9 +228,9 @@ Second \"item\" text"</string>
   <string name="morphe_flair_filters_seen_summary">Изберете филтри за етикети от етикетите на публикациите в фийда</string>
   <string name="morphe_flair_filters_seen_empty">Все още няма видени етикети. Включете „Запомни видените етикети“ и разгледайте фийда</string>
   <!-- layout.flair.showFlairsInHomeFeedPatch -->
-  <string name="morphe_show_flairs_in_home_feed_title">Показване на етикети в началния източник</string>
-  <string name="morphe_show_flairs_in_home_feed_summary">Показва значки за постове с етикети в началния източник</string>
-  <string name="morphe_show_flairs_in_home_feed_user_dialog_message">Някои елементи от източника може да не показват етикет</string>
+  <string name="morphe_show_flairs_in_home_feed_title">Показване на етикети в началния фийд</string>
+  <string name="morphe_show_flairs_in_home_feed_summary">Показва значки за постове с етикети в началния фийд</string>
+  <string name="morphe_show_flairs_in_home_feed_user_dialog_message">Някои елементи от фийда може да не показват етикет</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Медийно съдържание в потока на цяла ширина</string>
   <string name="morphe_full_width_feed_media_summary">Показва изображения и видеоклипове от край до край в потока и при преглед на публикации, без странични отстъпи и заоблени ъгли</string>
@@ -223,7 +243,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_category_look">Визия</string>
   <string name="morphe_glass_navigation_bar_category_size">Размер и позиция</string>
   <string name="morphe_glass_navigation_bar_category_buttons">Бутони</string>
-  <string name="morphe_glass_navigation_bar_category_search_tabs">Търсене и раздела</string>
+  <string name="morphe_glass_navigation_bar_category_search_tabs">Търсене и раздели</string>
   <string name="morphe_glass_navigation_bar_title">Персонализиран стил на лентата</string>
   <string name="morphe_glass_navigation_bar_summary">Показва навигационната лента като плаваща капсула над фийда. При таблетите страничната лента има същия вид</string>
   <string name="morphe_glass_navigation_bar_blur_title">Размиване</string>
@@ -289,7 +309,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_style_entry_tinted">Оцветено</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Мътен</string>
   <string name="morphe_glass_navigation_bar_top_tabs_title">Начални раздели в горната лента</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Разделите на началния фийд са в капсула между менюто и аватарa</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Разделите на началния фийд са в капсула между менюто и аватара</string>
   <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Разделителите на началния фийд са под горния панел</string>
   <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Стъклени раздели</string>
   <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Разделите \"Начало\" са в стъклена капсула с пиле на избрания раздел</string>
@@ -301,6 +321,19 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Ширина</string>
   <string name="morphe_glass_navigation_bar_width_summary">Ширина на навигационната лента и нейните бутони при телефони</string>
   <string name="morphe_navigation_bar_preview">Предварително преглеждане на навигационния панел</string>
+  <string name="morphe_top_bar_preview_home">Предварителен преглед на горната лента</string>
+  <string name="morphe_top_bar_preview_scrolling">Предварителен преглед на лентата за статус</string>
+  <string name="morphe_top_bar_preview_community">Предварителен преглед на заглавната част на общността</string>
+  <string name="morphe_home_tabs_preview">Предварителен преглед на раздела с фийд на началната страница</string>
+  <string name="morphe_search_bar_preview">Предварителен преглед на лентата за търсене</string>
+  <string name="morphe_home_tab_for_you">За теб</string>
+  <string name="morphe_home_tab_following">Последвани</string>
+  <string name="morphe_search_bar_preview_ask">Попитай</string>
+  <string name="morphe_post_buttons_preview">Предварителен преглед на бутоните на публикацията</string>
+  <string name="morphe_post_details_preview">Предварителен преглед на публикациите в нюзфийда</string>
+  <string name="morphe_comment_preview">Предварителен преглед на коментарите</string>
+  <string name="morphe_preview_flair">Етикет</string>
+  <string name="morphe_preview_views">1.2х хиляди гледания</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <string name="morphe_always_show_hide_title">Винаги показвай \"Скрий\"</string>
   <string name="morphe_always_show_hide_summary">Показва \"Скрий\" в менюто на публикациите във фийда, както и когато Reddit показва опции за препоръка като \"Показвай по-малко публикации от този вид\"</string>
@@ -309,7 +342,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_interactive_posts_summary">Скрива публикации на игри и други интерактивни приложения от началния фийд и други препоръчани фийдове</string>
   <!-- layout.keywordfilter.keywordFiltersPatch -->
   <string name="morphe_keyword_filters_title">Филтри за ключови думи</string>
-  <string name="morphe_keyword_filters_summary">Скрийте publicaciones от фийда с заглавие или текст, които съответстват на регулярен израз. Съответствието не зависи от регистъра</string>
+  <string name="morphe_keyword_filters_summary">Скрийте публикации от фийда с заглавие или текст, които съответстват на регулярен израз. Съответствието не зависи от регистъра</string>
   <string name="morphe_keyword_filters_hint">Регулярен израз</string>
   <string name="morphe_keyword_filters_empty">Няма филтри за ключови думи</string>
   <string name="morphe_keyword_filters_invalid">Невалиден регулярен израз: %s</string>
@@ -328,9 +361,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_media_viewer_overlay_title">Скриване на наслагването в прегледа на медии</string>
   <string name="morphe_hide_media_viewer_overlay_summary">Скрива заглавието, бутоните и контролите за видео при отваряне на изображение или видео. Докоснете медията, за да ги покажете</string>
   <!-- layout.mediaviewer.keepMediaViewerInSubredditPatch -->
-  <string name="morphe_keep_media_viewer_in_subreddit_title">Задържане на прикачника за медия в subreddit-а</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">Плъзгането в прикачника за медия на цял екран показва само публикации от subreddit-а на публикацията, която сте отворили. В малките subreddit-и списъкът свършва по-бързо</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">Плъзгането в прикачника за медия на цял екран може да покаже публикации от други subreddit-и</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_title">Задържане на прегледа на медии в subreddit-а</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">Плъзгането в прегледа на медии на цял екран показва само публикации от subreddit-а на публикацията, която сте отворили. В малките subreddit-и списъкът свършва по-бързо</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">Плъзгането в прегледа на медии на цял екран може да покаже публикации от други subreddit-и</string>
   <!-- layout.mediaviewer.mediaViewerBlackBackgroundPatch -->
   <string name="morphe_media_viewer_black_background_title">Черен фон на прегледа на медии</string>
   <string name="morphe_media_viewer_black_background_summary">Използва черен фон зад изображенията и видеата в прегледа на медии, вместо цвета на фона от темата</string>
@@ -345,9 +378,9 @@ Second \"item\" text"</string>
   <string name="morphe_disable_modern_home_ai_hint">Възстановете класическия дизайн на началния фийд, без раздела \"За вас\" и \"Последвани\"</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Скрий раздела \"Последвани\"</string>
-  <string name="morphe_hide_following_tab_summary">Скрива раздела \"Последвани\" на началната фийд</string>
+  <string name="morphe_hide_following_tab_summary">Скрива раздела \"Последвани\" на началния фийд</string>
   <string name="morphe_hide_for_you_tab_title">Скрий раздела \"За теб\"</string>
-  <string name="morphe_hide_for_you_tab_summary">Скрива раздела \"За теб\" на началната фийд, който може да бъде наименуван още \"Откривай\" или \"Изследвай\"</string>
+  <string name="morphe_hide_for_you_tab_summary">Скрива раздела \"За теб\" на началния фийд, който може да бъде наименуван още \"Откривай\" или \"Изследвай\"</string>
   <string name="morphe_hide_popular_tab_title">Скриване на раздела „Популярни“</string>
   <string name="morphe_hide_popular_tab_summary">Скрива раздела „Популярни“ на началния фийд</string>
   <!-- layout.modern.savedHomeTabPatch -->
@@ -365,7 +398,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_auto_scroll">Превъртай</string>
   <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Автоматично превъртане на фийда (възпроизвеждане/пауза)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Чат</string>
-  <string name="morphe_navigation_bar_shortcut_chat_editor">Чат (прекизна)</string>
+  <string name="morphe_navigation_bar_shortcut_chat_editor">Чат (пряк път)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Или поставете връзка към персонализиран фийд</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed">Персонализиран фийд</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Вашите персонализирани фидове се появяват тук, след като отворите „Персонализирани фидове“ от страничното меню на Reddit веднъж. Можете също така да поставите връзка към фид, например reddit.com/user/name/m/feed</string>
@@ -390,7 +423,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_create">Създаване</string>
   <string name="morphe_navigation_bar_tab_games">Игри</string>
   <string name="morphe_navigation_bar_tab_home">Начало</string>
-  <string name="morphe_navigation_bar_tab_inbox">Пощенски кутий</string>
+  <string name="morphe_navigation_bar_tab_inbox">Входящи</string>
   <string name="morphe_navigation_bar_tab_profile">Профил</string>
   <string name="morphe_navigation_bar_tab_search">Търсене</string>
   <string name="morphe_navigation_bar_tabs_title">Редактиране на навигационната лента</string>
@@ -402,9 +435,11 @@ Second \"item\" text"</string>
   <string name="morphe_subreddit_create_button_summary">Показва бутон за създаване на публикация в общностите, когато „Създаване“ е премахнато от навигационната лента</string>
   <string name="morphe_subreddit_create_button_label">Създай публикация</string>
   <string name="morphe_subreddit_create_button_description">Създай публикация в r/%s</string>
-  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <!-- layout.searchsections.hideSearchSectionsPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Скрий секцията \"Хората търсят също\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Скрива секцията \"Хората търсят също\" от резултатите от търсенето</string>
+  <string name="morphe_hide_for_you_search_suggestions_title">Скриване на предложенията \"За вас\" при търсене</string>
+  <string name="morphe_hide_for_you_search_suggestions_summary">Скрива раздела \"За вас\" при отваряне на търсенето</string>
   <!-- layout.pinnedposts.hidePinnedPostsPatch -->
   <string name="morphe_hide_pinned_posts_title">Скриване на закрепени публикации</string>
   <string name="morphe_hide_pinned_posts_summary">Скрива закрепените публикации в фидовете на subreddit-ите</string>
@@ -420,7 +455,7 @@ Second \"item\" text"</string>
   <string name="morphe_swap_post_vote_comment_buttons_title">Размяна на бутоните за гласуване и коментари</string>
   <string name="morphe_swap_post_vote_comment_buttons_summary">Показва бутона за коментари на публикациите преди бутоните за гласуване</string>
   <string name="morphe_view_count_title">Брой гледания на публикациите</string>
-  <string name="morphe_view_count_summary">Ограничение: Показването работи само ако API odgovorът включва броя гледания</string>
+  <string name="morphe_view_count_summary">Ограничение: Показването работи само ако API отговорът включва броя гледания</string>
   <string name="morphe_view_count_entry_default">По подразбиране</string>
   <string name="morphe_view_count_entry_show">Покажи</string>
   <string name="morphe_view_count_entry_hide">Скрий</string>
@@ -448,7 +483,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_buttons_title">Скриване на бутоните за гласуване</string>
   <string name="morphe_hide_post_vote_buttons_summary">Скрива бутоните за гласуване „Нагоре“ и „Надолу“</string>
   <string name="morphe_hide_post_vote_count_title">Скриване на броя гласове</string>
-  <string name="morphe_hide_post_vote_count_summary">Скрива резултата между бутоните за гласуване „Нагоре“ и „Надолу“ на publicaciones и коментари</string>
+  <string name="morphe_hide_post_vote_count_summary">Скрива резултата между бутоните за гласуване „Нагоре“ и „Надолу“ на публикации и коментари</string>
   <!-- layout.notifications.disableNotificationSwipeDeletePatch -->
   <string name="morphe_disable_notification_swipe_delete_title">Деактивиране на плъзгане за изтриване на известия</string>
   <string name="morphe_disable_notification_swipe_delete_summary">Предотвратява случайно изтриване при плъзгане наляво. Известията все още могат да бъдат изтрити от менюто \"Още\"</string>
@@ -489,10 +524,20 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Запази</string>
   <string name="morphe_quick_button_entry_follow">Следи публикацията</string>
   <string name="morphe_quick_button_entry_hide">Скрий</string>
-  <string name="morphe_quick_buttons_action_failed">Това действие не можа да бъде изпълнено. Опитайте с бутона „Споделяне“.</string>
+  <string name="morphe_quick_buttons_action_failed">Това действие не можа да бъде изпълнено. Опитайте с бутона „Споделяне“</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Изключване на изскачащия прозорец за екранна снимка</string>
   <string name="morphe_disable_screenshot_popup_summary">Изключва изскачащия прозорец, който се появява при правене на екранна снимка</string>
+  <!-- layout.search.customizeSearchBarPatch -->
+  <string name="morphe_search_bar_height_title">Височина на лентата за търсене на началната страница</string>
+  <string name="morphe_search_bar_height_entry_default">48 dp (по подразбиране)</string>
+  <string name="morphe_search_bar_height_entry_compact">44 dp</string>
+  <string name="morphe_search_bar_height_entry_small">40 dp</string>
+  <string name="morphe_search_bar_height_entry_smallest">36 dp</string>
+  <string name="morphe_search_bar_outline_title">Контур на лентата за търсене на Начало</string>
+  <string name="morphe_search_bar_outline_entry_original">Оригинал</string>
+  <string name="morphe_search_bar_outline_entry_gray">Сив</string>
+  <string name="morphe_search_bar_outline_entry_theme">Акцент на темата (сив, ако не е зададен акцент)</string>
   <!-- layout.search.hideSearchBarLogoPatch -->
   <string name="morphe_hide_search_bar_logo_title">Скриване на логото в лентата за търсене</string>
   <string name="morphe_hide_search_bar_logo_summary">Скрива логото на Reddit в лентата за търсене</string>
@@ -513,7 +558,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Скрийте рафта „Създайте общност“</string>
   <!-- layout.sidebar.recentlyVisitedLimitPatch -->
   <string name="morphe_recently_visited_limit_title">Лимит на наскоро посетени общности</string>
-  <string name="morphe_recently_visited_limit_summary">Изберете колко общности да запазите (%1$s–%2$s). Ако намалите лимита, Reddit ще премахне по-старите записи следващият път, когато посетите общност</string>
+  <string name="morphe_recently_visited_limit_summary">Изберете колко общности да запазите (%1$s-%2$s). Ако намалите лимита, Reddit ще премахне по-старите записи след следващото ви посещение на общност</string>
   <string name="morphe_recently_visited_limit_invalid">Въведете цяло число от %1$s до %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Покажи настройките на Morphe</string>
@@ -538,7 +583,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_side_panel_width_entry_two_thirds">Две трети от фийда</string>
   <!-- layout.statusbar.immersiveModePatch -->
   <string name="morphe_hide_media_viewer_status_bar_title">Скриване на статус бара на медийния преглед</string>
-  <string name="morphe_hide_media_viewer_status_bar_summary">Заглушава системния статус бар заедно с заглавието, бутоните и контролите за видео</string>
+  <string name="morphe_hide_media_viewer_status_bar_summary">Плавно показва и скрива системния статус бар заедно с заглавието, бутоните и контролите за видео</string>
   <string name="morphe_immersive_mode_title">Потопящ режим</string>
   <string name="morphe_immersive_mode_summary">Скрива системния статус бар в целия Reddit. Плъзнете надолу отгоре, за да го покажете временно</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
@@ -553,9 +598,9 @@ Second \"item\" text"</string>
   <string name="morphe_remove_notification_dialog_summary">Автоматично затваря диалоговия прозорец за предложение за известие при посещение на подреддит</string>
   <string name="morphe_permanently_disable_nsfw_title">Постоянно деактивирай NSFW съдържание</string>
   <string name="morphe_permanently_disable_nsfw_summary">Деактивира NSFW съдържанието и резултатите от NSFW търсене за всички акаунти и анонимно разглеждане. Това действие не може да бъде отменено</string>
-  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW съдържанието и резултатите от NSFW търсене ще бъдат деактивирани за всички акаунти и анонимно разглеждане.
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Съдържанието NSFW и резултатите от търсене NSFW ще бъдат изключени за всички акаунти и за анонимното разглеждане.
 
-Това не може да бъде изключено от приложението. Единствено изчистването на данните на приложението отменя това действие."</string>
+Това не може да бъде изключено от приложението. Само изчистването на данните на приложението отменя това"</string>
   <string name="morphe_nsfw_blocked_title">NSFW съдържанието е постоянно деактивирано</string>
   <string name="morphe_nsfw_blocked_message">Това съдържание е недостъпно, тъй като NSFW съдържанието е трайно забранено</string>
   <string name="morphe_remove_nsfw_dialog_title">Премахване на диалоговия прозорец за NSFW предупреждение</string>
@@ -609,9 +654,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Светлооранжев</string>
   <string name="morphe_theme_entry_light_red">Светлочервен</string>
   <string name="morphe_theme_accent_title">Акцентен цвят</string>
-  <string name="morphe_theme_accent_summary">Връзки, подчертавания, гласове „за“ и запълнени бутони</string>
+  <string name="morphe_theme_accent_summary">Връзки, акценти и запълнени бутони</string>
   <string name="morphe_theme_accent_color_title">Персонализиран акцентен цвят</string>
-  <string name="morphe_theme_accent_color_summary">Цвят на връзките, подчертаванията, оранжевото за гласуване „нагоре“ и запълнените бутони</string>
+  <string name="morphe_theme_accent_color_summary">Цвят на връзките, акцентите и запълнените бутони</string>
   <string name="morphe_theme_dark_title">Тъмна тема: основен фон</string>
   <string name="morphe_theme_dark_ai_hint">Променете цвета на страницата в тъмен режим, включително чисто черно AMOLED или Catppuccin</string>
   <string name="morphe_theme_dark_summary">Панел с публикации, публикации и коментари</string>
@@ -639,6 +684,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_light_secondary_color_summary">Поле за търсене, бутони и релефни полета на светлата тема</string>
   <string name="morphe_theme_logo_title">Оцветяване на логото на Reddit</string>
   <string name="morphe_theme_logo_summary">Логото на Reddit използва акцентния цвят вместо оранжево. При персонализиран акцентен цвят се използва основният цвят на вашия тапет</string>
+  <string name="morphe_theme_upvote_title">Цвят на гласовете \"нагоре\"</string>
+  <string name="morphe_theme_upvote_summary">Гласовете \"нагоре\" използват акцентния цвят вместо оранжев</string>
   <string name="morphe_theme_cards_title">Теми</string>
   <string name="morphe_theme_cards_hint">С едно докосване се задават всички цветове</string>
   <string name="morphe_theme_card_theme">Тема %s</string>
@@ -658,7 +705,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_role_canvas_hint">Горна лента, раздели и областта около публикациите</string>
   <string name="morphe_theme_role_background_hint">Листът с публикацията, публикациите и коментарите</string>
   <string name="morphe_theme_role_boxes_hint">Изображения, аватари, икони на общности и попълнени полета</string>
-  <string name="morphe_theme_role_accent_hint">Връзки, Присъединяване, гласуване \"нагоре\" и избраният раздел</string>
+  <string name="morphe_theme_role_accent_hint">Връзки, \"Присъедини се\" и избраният раздел</string>
   <string name="morphe_theme_picker_both">%s · светъл и тъмен</string>
   <string name="morphe_theme_picker_light">%s · светъл</string>
   <string name="morphe_theme_picker_dark">%s · тъмен</string>
@@ -672,11 +719,11 @@ Second \"item\" text"</string>
   <string name="morphe_theme_contrast_bad_boxes">! Текстът може да бъде труден за четене (%s:1). Приложението запазва цветовете на Reddit там</string>
   <string name="morphe_theme_reset_all">Възстановяване на всички цветове</string>
   <string name="morphe_theme_reset_all_title">Възстановяване на всички цветове?</string>
-  <string name="morphe_theme_reset_all_message">Всеки цвят на темата се връща към оригиналния на Reddit. Логото и настройките на шрифта остават.</string>
+  <string name="morphe_theme_reset_all_message">Всеки цвят на темата се връща към оригиналния на Reddit. Логото и настройките на шрифта остават</string>
   <string name="morphe_theme_apply">Прилагане</string>
   <string name="morphe_theme_apply_hint">Рестартирайте Reddit, за да използвате новите цветове</string>
   <string name="morphe_theme_advanced_colors_title">Разширени цветове</string>
-  <string name="morphe_theme_advanced_colors_summary">Всеки цвят поотделно, интензитет на Material You и бутона за тапет.</string>
+  <string name="morphe_theme_advanced_colors_summary">Всеки цвят поотделно, интензитетът на Material You и бутонът за тапет</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <string name="morphe_hide_trending_shelves_title">Скрий популярните секции</string>
   <string name="morphe_hide_trending_shelves_summary">Скрива секциите \"Тенденции\" от началната страница и предложенията за търсене.</string>
@@ -698,7 +745,7 @@ Second \"item\" text"</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Скрий секцията \"Видео за вас\"</string>
   <!-- layout.viewedposts.hideViewedPostsPatch -->
-  <string name="morphe_hide_viewed_posts_title">Скриване на прегледаните publicaciones</string>
+  <string name="morphe_hide_viewed_posts_title">Скриване на прегледаните публикации</string>
   <string name="morphe_hide_viewed_posts_summary">Публикациите, които сте прегледали, докато тази опция е включена, се изключват при следващото зареждане на фийда „Начало“, „Последвано“ или „Популярно“. Страниците без нови публикации запазват една публикация, за да продължи зареждането на фийда. Списъкът с прегледани публикации остава на вашето устройство, а изборът „Изкл.“ го изчиства</string>
   <string name="morphe_hide_viewed_posts_entry_off">Изкл</string>
   <string name="morphe_hide_viewed_posts_entry_opened">Публикации, които съм отворил</string>
@@ -776,7 +823,7 @@ Second \"item\" text"</string>
   <string name="morphe_remember_collapsed_comments_title">Запомняне на свитите коментари</string>
   <string name="morphe_remember_collapsed_comments_summary">Коментарите, които свиеш, остават свити, когато отвориш отново публикацията</string>
   <!-- misc.downloads.downloadsPatch -->
-  <string name="morphe_allow_video_downloads_title">Разрели изтегляне на видеоклипове</string>
+  <string name="morphe_allow_video_downloads_title">Разреши изтегляне на видеоклипове</string>
   <string name="morphe_allow_video_downloads_summary">Показвайте „Изтегляне“ за видеоклипове, за които Reddit не предлага изтегляне, като например видеоклипове в някои subreddit-ове и видеоклипове в коментари</string>
   <string name="morphe_download_all_dialog_message">Да запишете само елемента, който разглеждате, или всички елементи в галерията?</string>
   <string name="morphe_download_all_all">Всички %s</string>
@@ -852,13 +899,15 @@ Second \"item\" text"</string>
   <string name="morphe_appearance_section_icons_title">Икони и аватари</string>
   <string name="morphe_appearance_section_post_cards_title">Емисия и карти с публикации</string>
   <string name="morphe_appearance_post_cards_screen_summary">Стил на картите, закръглени карти, размер на медията и мрежа за таблети</string>
+  <string name="morphe_appearance_section_shapes_title">Форми и текст</string>
+  <string name="morphe_appearance_shapes_screen_summary">Ъгли, аватари и заглавия</string>
   <string name="morphe_appearance_section_theme_title">Тема</string>
   <string name="morphe_appearance_theme_screen_summary">Теми, преглед и цветове</string>
   <string name="morphe_app_downgrade_dialog_message">"Тази инсталация на Reddit беше понижена от &lt;b&gt;%1$s&lt;/b&gt; до &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Данните на приложението от по-нова версия не работят с по-стари версии и приложението може да не работи правилно.
 &lt;br/&gt;&lt;br/&gt;
-За да използвате по-стара версия, трябва да &lt;b&gt;деинсталирате&lt;/b&gt; Reddit и след това да инсталирате по-старата версия."</string>
+За да използвате по-стара версия, трябва да &lt;b&gt;деинсталирате&lt;/b&gt; Reddit и след това да инсталирате по-старата версия"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">Отвори информация за приложението</string>
   <string name="morphe_app_downgrade_dialog_title">Намаляването на версията не се поддържа</string>
   <string name="morphe_comments_screen_title">Коментари</string>
@@ -911,7 +960,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Освежете фийда, за да приложите промените</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">напр. направете долната лента прозрачна, спрете автоматичното възпроизвеждане на видеоклипове</string>
-  <string name="morphe_settings_assistant_offtopic_note">Намирам само настройки за персонализиране и модификация на приложението %s. Опитайте нещо като \"скрий промотирани publicaciones\" или \"направи лентата прозрачна\"</string>
+  <string name="morphe_settings_assistant_offtopic_note">Намирам само настройки за персонализиране и модификация на приложението %s. Опитайте нещо като \"скрий промотирани публикации\" или \"направи лентата прозрачна\"</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Отваря редактор: плъзгайте бутоните, за да промените реда им, докоснете „Премахване“, за да скриете някой, използвайте „Добавяне“, за да върнете Търсене, Чат, Създаване или Входящи, или добавете клавиш за бърз достъп до общност. Рестартирайте Reddit след записване</string>
   <string name="morphe_finer_text_size_ai_hint">Отваря плъзгача за размер на текста на Reddit с по-прецизни стъпки от 85% до 200%</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Тъмен режим</string>
@@ -967,10 +1016,10 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_keyword_highlights_does">Подчертава ключови думи в коментарите, върху които можете да докоснете, за да търсите</string>
   <string name="morphe_reddit_builtin_image_attribution_title">Атрибуция на запазени изображения</string>
   <string name="morphe_reddit_builtin_image_attribution_path">Настройки &gt; Разширени &gt; Атрибуция на запазени изображения</string>
-  <string name="morphe_reddit_builtin_image_attribution_does">Добавя श्रेयри на Reddit към изображенията, които запазвате или споделяте</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Добавя указание за авторство на Reddit към изображенията, които запазвате или споделяте</string>
   <string name="morphe_reddit_builtin_notifications_title">Известия</string>
   <string name="morphe_reddit_builtin_notifications_path">Настройки &gt; Настройки на профила &gt; Управление на известията</string>
-  <string name="morphe_reddit_builtin_notifications_does">Избира кои съобщения и активности да ви изпращат push или известия в входящото</string>
+  <string name="morphe_reddit_builtin_notifications_does">Избира кои съобщения и активности да ви изпращат push или известия във входящите</string>
   <string name="morphe_reddit_builtin_chat_permissions_title">Разрешения за чат</string>
   <string name="morphe_reddit_builtin_chat_permissions_path">Настройки &gt; Настройки на профила &gt; Разрешения за чат</string>
   <string name="morphe_reddit_builtin_chat_permissions_does">Контролира кой може да ви изпраща чатове и заявки за чат</string>

@@ -35,9 +35,9 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.9.0-dev.6](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;346 patches total
+> **[v2.9.0-dev.9](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.9)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;354 patches total
 <details>
-<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;81 patches</summary>
+<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;83 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -78,13 +78,15 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Force original audio](#force-original-audio) | Adds an option to always use the original audio track. |  |
 | [Force portrait orientation](#force-portrait-orientation) | Adds an option to keep the app in portrait orientation when the device is rotated. |  |
 | [Gemini support for Android Auto](#gemini-support-for-android-auto) | Adds support for Gemini voice requests in Android Auto, such as "Hey Google, play ... on Morphe Music". |  |
-| [Glass menus](#glass-menus) | Adds an option to show the menus as frosted glass, with the content behind the menu blurred. This patch works on Android 12 and newer. |  |
+| [Glass menus](#glass-menus) | Adds an option to show the menus as glass, with the content behind the menu blurred. This patch works on Android 12 and newer. |  |
 | [Gradient effects](#gradient-effects) | Adds options to disable gradient background effects in the player, Home tab, and playlist or album headers. |  |
 | [Hide ads](#hide-ads) | Adds options to hide fullscreen ads, Premium promotions and video ads. |  |
 | [Hide flyout menu components](#hide-flyout-menu-components) | Adds options to hide individual items from the player and queue flyout menus. |  |
 | [Hide layout components](#hide-layout-components) | Adds options to hide general layout components. |  |
 | [Hide music action buttons](#hide-music-action-buttons) | Adds options to hide action buttons under the player. |  |
+| [Ignore audio focus](#ignore-audio-focus) | Adds an option to play at the same time as other apps that play or record sound. |  |
 | [Jam queue sharing](#jam-queue-sharing) | Shares the host queue and playback controls through an authenticated Jam bridge. Root installation is not supported. |  |
+| [Liquid glass](#liquid-glass) | Adds an option to draw the glass navigation bar and the glass miniplayer as liquid glass, or to turn off the glass everywhere. Before Android 13 a simpler glass is drawn. |  |
 | [Manual song replacement](#manual-song-replacement) | Adds an option to replace songs of playlists with another song or video, using a YouTube or YouTube Music link. |  |
 | [Media notification controls](#media-notification-controls) | Adds options to disable the seekbar and previous/next buttons in the media notification and headphone controls. |  |
 | [MicroG support](#microg-support) | Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services. |  |
@@ -132,7 +134,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;152 patches</summary>
+<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;156 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -166,6 +168,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Custom branding](#custom-branding) | Adds options to change the app icon and app name. For mounted (root) installations the branding is applied while patching, because it cannot be changed from the app settings. | • App name<br>• Custom icon<br>• App icon |
 | [Custom font](#custom-font) | Adds an option to show the app with the device system font or a custom TTF or OTF font file instead of YouTube Sans. |  |
 | [Custom player overlay opacity](#custom-player-overlay-opacity) | Adds an option to change the opacity of the video player background when player controls are visible. |  |
+| [Customize feed video menu order](#customize-feed-video-menu-order) | Adds a setting to change the order of the items in the menu of a video in the feed. |  |
 | [Daily video limit](#daily-video-limit) | Adds an option to hide the Home and Subscriptions feeds once a number of videos is watched in a day. |  |
 | [DeArrow](#dearrow) | Adds options to replace video thumbnails and titles using the DeArrow API, or replace video thumbnails with image captures from the video. |  |
 | [Disable DRC audio](#disable-drc-audio) | Adds options to disable DRC (Dynamic Range Compression) audio and loudness normalization. |  |
@@ -200,9 +203,10 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Fullscreen playlist panel](#fullscreen-playlist-panel) | Adds an option to show the playlist panel over the fullscreen player on tablets, instead of exiting fullscreen. |  |
 | [Fullscreen video scale](#fullscreen-video-scale) | Adds options to stretch or zoom videos to fill the screen in fullscreen mode, or to align videos to the top or bottom of the screen or away from the camera cutout. |  |
 | [Ghost mode](#ghost-mode) | Adds a ghost mode to watch videos without affecting YouTube watch history or recommendations. |  |
-| [Glass menus](#glass-menus) | Adds an option to show the menus as frosted glass, with the content behind the menu blurred. This patch works on Android 12 and newer. |  |
-| [Glass player control buttons](#glass-player-control-buttons) | Adds an option to draw the background of the player control buttons, of the video time, of the fullscreen quick actions, of the SponsorBlock skip buttons and of the swipe controls overlay, and the heatmap shown while seeking, as frosted glass. |  |
-| [Glass thumbnail badges](#glass-thumbnail-badges) | Adds an option to draw the badges on the thumbnails of feed videos as frosted glass. |  |
+| [Glass menus](#glass-menus) | Adds an option to show the menus as glass, with the content behind the menu blurred. This patch works on Android 12 and newer. |  |
+| [Glass player control buttons](#glass-player-control-buttons) | Adds an option to draw the background of the player control buttons, of the video time, of the fullscreen quick actions, of the SponsorBlock skip buttons and of the swipe controls overlay, and the heatmap shown while seeking, as glass. |  |
+| [Glass refresh indicator](#glass-refresh-indicator) | Adds an option to show the circle of pull to refresh as glass, with the feed blurred behind it. |  |
+| [Glass thumbnail badges](#glass-thumbnail-badges) | Adds an option to draw the badges on the thumbnails of feed videos as glass. |  |
 | [Glass top bar](#glass-top-bar) | Adds options to show the top bar of the Home feed as glass, with the feed blurred behind it. This patch works with YouTube 21.49 and newer. |  |
 | [Hide Shorts components](#hide-shorts-components) | Adds options to hide components related to Shorts. | • Hide Shorts app shortcut<br>• Hide Shorts widget |
 | [Hide ads](#hide-ads) | Adds options to hide general ads, Premium promotions and video ads. |  |
@@ -218,10 +222,11 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Hide related videos](#hide-related-videos) | Adds options to hide related videos. |  |
 | [Hide status bar](#hide-status-bar) | Adds options to hide the system status bar, always or only in the tabletop mode of foldable devices. Swipe down from the top edge to show it for a moment. |  |
 | [Hide timestamp](#hide-timestamp) | Adds an option to hide the timestamp in the bottom left of the video player. |  |
-| [Hide video action buttons](#hide-video-action-buttons) | Adds options to hide video action buttons in fullscreen and portrait modes. |  |
+| [Hide video action buttons](#hide-video-action-buttons) | Adds options to customize portrait action buttons and hide buttons in portrait and fullscreen modes. |  |
 | [Hold gesture](#hold-gesture) | Adds options to change the playback speed, to keep it and to run actions by dragging after tapping and holding the video player. |  |
+| [Ignore audio focus](#ignore-audio-focus) | Adds an option to play at the same time as other apps that play or record sound. |  |
 | [Keyboard shortcuts](#keyboard-shortcuts) | Adds options to control the player from a hardware keyboard, using the same keys the website does. |  |
-| [Liquid glass](#liquid-glass) | Adds an option to draw the glass navigation bar, glass miniplayer, glass menus, glass thumbnail badges, glass snackbar, glass top bar and glass player controls as liquid glass. Before Android 13 a simpler glass is drawn. |  |
+| [Liquid glass](#liquid-glass) | Adds an option to draw the glass navigation bar, glass miniplayer, glass hidden miniplayer tab, glass menus, glass thumbnail badges, glass snackbar, glass refresh indicator, glass top bar and glass player controls as liquid glass, or to turn off the glass everywhere. Before Android 13 a simpler glass is drawn. |  |
 | [Live stream calendar](#live-stream-calendar) | Adds an option to add an upcoming live stream to the calendar of the device when 'Notify me' is tapped, and to remove it when the reminder is turned off. |  |
 | [Loop count](#loop-count) | Adds a player settings menu item to choose how many times the app loops a video, before it plays the next video. In a playlist, the loop count is remembered for each video. |  |
 | [Loop video](#loop-video) | Adds an option to loop videos and display loop video button in the video player. |  |
@@ -235,6 +240,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Niconico comments](#niconico-comments) | Adds an option to show live chat and chat replay as comments that scroll across the video. |  |
 | [On-the-go player](#on-the-go-player) | Adds an option to open a panel with large playback controls from the On-the-go item of the video player menu. While the panel is open, the lock screen media controls have seek buttons. |  |
 | [Open Shorts in regular player](#open-shorts-in-regular-player) | Adds options to open Shorts in the regular video player. |  |
+| [Open channel from feed menu](#open-channel-from-feed-menu) | Adds an Open channel item to the menu of a video in the feed. |  |
 | [Open channel of live avatar](#open-channel-of-live-avatar) | Adds an option to prevent a channel's current live video from opening when tapping its avatar. |  |
 | [Open links externally](#open-links-externally) | Adds an option to always open links in your browser instead of with the in-app browser. |  |
 | [Open post images in fullscreen](#open-post-images-in-fullscreen) | Adds options to open the images of posts in fullscreen, to show the full text of the posts of community shelves, and to disable opening the community by tapping these posts. |  |
@@ -246,7 +252,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Play all](#play-all) | Adds an option to play all the videos from a channel and to display play all button in the video player. |  |
 | [Playback buffer](#playback-buffer) | Adds an option to change the video playback buffer size. |  |
 | [Playback in feeds](#playback-in-feeds) | Adds the 'Playback in feeds' setting of YouTube to the Morphe settings, where it is always available even if YouTube hides it, and an option to show the seek buttons of the videos that play in feeds. |  |
-| [Playback speed](#playback-speed) | Adds options to customize available playback speeds, set a default playback speed, and show a speed dialog button in the video player. |  |
+| [Playback speed](#playback-speed) | Adds options to customize available playback speeds, set a default playback speed, show a speed dialog button in the video player, and show the remaining time at the current playback speed. |  |
 | [Player icon style](#player-icon-style) | Adds options to change the style and the color of the player button icons. | • Custom icons |
 | [Playlist button](#playlist-button) | Adds an option to display a button in the video player that opens the playlist panel. |  |
 | [Playlist cleanup](#playlist-cleanup) | Adds an item to the menus of playlists and to the settings that removes many videos of a playlist at once. |  |
@@ -298,7 +304,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;108 patches</summary>
+<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;110 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -325,6 +331,8 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Custom font](#custom-font) | Adds an option to replace Reddit Sans / Roboto with a custom TTF or OTF font file at runtime. |  |
 | [Customize navigation bar](#customize-navigation-bar) | Adds options to restyle the bottom navigation bar, or the side rail on tablets, as a floating translucent or solid capsule. This patch works with Reddit 2026.24.0 and newer. |  |
 | [Customize post layout](#customize-post-layout) | Adds options to show or hide the view count of posts, to move the vote and comment buttons of posts to the right side, to swap the vote and comment buttons, to hide the username, user avatar, subreddit icon and mod badges in the header of posts in the feeds, to hide the whole header of posts that show the author, and to hide the menu button of posts in the feeds. Moving and swapping the buttons works with Reddit 2026.39.0 and newer, and the header options work with Reddit 2026.24.0 and newer. While a header option is on, Reddit 2026.47.0 and newer show the header layout of the home feed in feeds that would use the newer credit bar layout. |  |
+| [Customize search bar](#customize-search-bar) | Adds options to change the height and outline of the home search bar. |  |
+| [Customize shapes and text](#customize-shapes-and-text) | Adds options to make the corners of boxes, pictures, sheets and menus rounder, to show round user and community pictures as soft squares or squares, and to make page titles and headings larger and bolder. Changing the shape of the pictures works with Reddit 2026.24.0 and newer. |  |
 | [Default video quality](#default-video-quality) | Adds options to set the default video quality on Wi-Fi and mobile networks. |  |
 | [Disable bottom bar auto-hide](#disable-bottom-bar-auto-hide) | Adds options to keep the bottom navigation bar visible while scrolling, and to turn this on or off by swiping up or down on the bar. |  |
 | [Disable home feed auto-refresh](#disable-home-feed-auto-refresh) | Adds an option to stop the home feed from reloading and jumping to the top when you return to the app. |  |
@@ -348,7 +356,6 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Full-screen reply](#full-screen-reply) | Adds an option to write replies in the older full-screen editor, which shows the comment you are replying to with a button to quote it. This patch works with Reddit 2026.24.0 and newer. |  |
 | [Hide Answers preview](#hide-answers-preview) | Adds an option to hide the Reddit Answers preview at the top of search results. |  |
 | [Hide Ask button](#hide-ask-button) | Adds an option to hide Ask button in the search bar. |  |
-| [Hide People also search for section](#hide-people-also-search-for-section) | Adds an option to hide the 'People also search for' section from search results. |  |
 | [Hide Reddit search](#hide-reddit-search) | Permanently hides the Reddit search in the contextual menu. This patch does not work with root mounting |  |
 | [Hide Related Posts section](#hide-related-posts-section) | Adds an option to hide the 'Related Posts' section below the comments of a post. |  |
 | [Hide Trending shelves](#hide-trending-shelves) | Adds an option to hide the Trending shelves from feed and search suggestions. |  |
@@ -367,6 +374,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Hide pinned posts](#hide-pinned-posts) | Adds an option to hide pinned posts in subreddit feeds. |  |
 | [Hide post buttons](#hide-post-buttons) | Adds options to hide the buttons of posts in the feeds, the post detail screen and the media viewer, such as the Join, vote, comment, award, repost and share buttons. Hiding the buttons below posts works with Reddit 2026.24.0 and newer. |  |
 | [Hide search bar logo](#hide-search-bar-logo) | Adds an option to hide the Reddit logo in the search bar. |  |
+| [Hide search sections](#hide-search-sections) | Adds options to hide the 'People also search for' section from search results, and the 'For You' section from search suggestions. |  |
 | [Hide sidebar components](#hide-sidebar-components) | Adds options to hide the sidebar components. |  |
 | [Hide suspension banner](#hide-suspension-banner) | Adds an option to hide the banner shown while your account is suspended or banned. |  |
 | [Hide viewed posts](#hide-viewed-posts) | Adds an option to hide posts you have already viewed from the Home, Following and Popular feeds. |  |

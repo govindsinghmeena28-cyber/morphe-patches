@@ -44,7 +44,7 @@ final class CastSpeaker implements Speaker {
     private static final int MAX_VOLUME = 100;
 
     /**
-     * The Cast devices found, by their address.
+     * The Cast devices found, by their id.
      */
     private static final Map<String, CastSpeaker> found = new ConcurrentHashMap<>();
 
@@ -85,10 +85,37 @@ final class CastSpeaker implements Speaker {
     }
 
     /**
-     * Adds a device the Cast device finder found.
+     * Asks a device the Cast device finder found if it can play, and updates the devices found.
+     *
+     * @param onUpdated Called on the main thread once the device answered.
      */
-    static void onFound(CastDeviceFinder.CastDevice device) {
-        found.putIfAbsent(device.host().getHostAddress(), new CastSpeaker(device));
+    static void onFound(CastDeviceFinder.CastDevice device, Runnable onUpdated) {
+        Utils.runOnBackgroundThread(() -> {
+            @Nullable Boolean canPlay = device.canPlay();
+            Utils.runOnMainThread(() -> {
+                update(device, canPlay);
+                onUpdated.run();
+            });
+        });
+    }
+
+    /**
+     * Adds a device that can play, or replaces it if its name or address changed. Removes a device that
+     * no longer can play, such as after it was paired.
+     * If it is the active speaker, the replaced one keeps its connection until it is disconnected.
+     *
+     * @param canPlay Null if the device did not answer. It is listed, but replaces nothing, as this can be
+     *                the old address of a speaker group that moved, which times out after the new one answered.
+     */
+    static void update(CastDeviceFinder.CastDevice device, @Nullable Boolean canPlay) {
+        if (canPlay == null) {
+            found.putIfAbsent(device.id(), new CastSpeaker(device));
+        } else if (canPlay) {
+            found.compute(device.id(), (id, speaker) ->
+                    speaker != null && speaker.device.equals(device) ? speaker : new CastSpeaker(device));
+        } else {
+            found.remove(device.id());
+        }
     }
 
     static List<CastSpeaker> getFound() {
@@ -97,9 +124,12 @@ final class CastSpeaker implements Speaker {
         return speakers;
     }
 
+    /**
+     * Not the address, as a speaker group or stereo pair has the address of one of its speakers.
+     */
     @Override
     public String id() {
-        return "cast:" + ip();
+        return "cast:" + device.id();
     }
 
     @Override
@@ -162,8 +192,7 @@ final class CastSpeaker implements Speaker {
     }
 
     private void loadPending() {
-        @Nullable Load load = pendingLoad.getAndSet(null);
-        if (load == null || stopped) {
+        if (pendingLoad.get() == null || stopped) {
             return;
         }
         try {
@@ -172,6 +201,17 @@ final class CastSpeaker implements Speaker {
                 castConnection = new CastConnection(device.host(), device.port());
                 castConnection.launch();
                 connection = castConnection;
+                if (stopped) {
+                    // Stopped during the launch, when there was no connection to stop yet.
+                    closeReceiverApp();
+                    return;
+                }
+            }
+
+            // Taken after the launch, as a track change during it replaces the stream.
+            @Nullable Load load = pendingLoad.getAndSet(null);
+            if (load == null) {
+                return;
             }
 
             CastConnection.Listener listener = createListener();
@@ -207,9 +247,11 @@ final class CastSpeaker implements Speaker {
     }
 
     private void onFailed() {
-        closeConnection();
+        // Otherwise the worker connects again for it.
+        pendingLoad.set(null);
         Utils.showToastLong(str("morphe_music_casting_connection_failed", name()));
         SpeakerManager.onSpeakerLost(this, false);
+        closeReceiverApp();
     }
 
     private static CastConnection.Media media(@Nullable TrackInfo track) {
@@ -246,6 +288,21 @@ final class CastSpeaker implements Speaker {
                 // Handled by the worker once the reader returns.
             }
         };
+    }
+
+    /**
+     * Closes the receiver app, which otherwise stays open on the device. Only used on the worker.
+     */
+    private void closeReceiverApp() {
+        CastConnection castConnection = connection;
+        if (castConnection != null && !castConnection.isClosed()) {
+            try {
+                castConnection.stopReceiverAppAndWait();
+            } catch (IOException | JSONException ex) {
+                Logger.printInfo(() -> "Could not stop the receiver app of " + this, ex);
+            }
+        }
+        closeConnection();
     }
 
     private void closeConnection() {

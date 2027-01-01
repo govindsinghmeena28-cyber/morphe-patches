@@ -109,6 +109,12 @@ public class BaseInAppDownloadsPatch {
     }
 
     /**
+     * Value of {@link SharedYouTubeSettings#DOWNLOAD_AUDIO_LANGUAGE} that saves the original audio track
+     * of the video, whatever its language is.
+     */
+    public static final String ORIGINAL_AUDIO_LANGUAGE = "original";
+
+    /**
      * How long a saved video stays valid before the app asks the server about it again.
      */
     protected static final int OFFLINE_POLICY_LIFETIME_SECONDS = (int) TimeUnit.DAYS.toSeconds(365);
@@ -374,8 +380,9 @@ public class BaseInAppDownloadsPatch {
      * The app saves the default audio track, which is usually the original or a dub in the language
      * of the account. A video can have more tracks, such as dubs in other languages.
      *
-     * @return A stream of the audio track of the preferred download language, or the stream the app
-     *         picked if no language is set or the video has no track of it. Of the tracks of the language,
+     * @return A stream of the audio track of the preferred download language, or of the original audio track
+     *         if the setting is {@link #ORIGINAL_AUDIO_LANGUAGE}, or the stream the app picked
+     *         if no language is set or the video has no such track. Of the tracks of the language,
      *         the original is preferred, then a human dub, then an automatic dub. Of the streams of the track,
      *         the one most like the stream the app picked: the same stable volume, itag and container.
      */
@@ -385,6 +392,7 @@ public class BaseInAppDownloadsPatch {
         if (language.isEmpty()) {
             return picked;
         }
+        final boolean useOriginal = ORIGINAL_AUDIO_LANGUAGE.equals(language);
         try {
             AudioTrackTags pickedTags = AudioTrackTags.parse(picked.patch_getXtags());
             FormatStreamInterface languageStream = null;
@@ -394,7 +402,7 @@ public class BaseInAppDownloadsPatch {
                     continue;
                 }
                 AudioTrackTags tags = AudioTrackTags.parse(stream.patch_getXtags());
-                if (!tags.isLanguage(language)) {
+                if (!(useOriginal ? tags.isOriginal() : tags.isLanguage(language))) {
                     continue;
                 }
                 // Each check outweighs all the checks after it.
@@ -409,7 +417,7 @@ public class BaseInAppDownloadsPatch {
             }
 
             if (languageStream == null) {
-                Logger.printDebug(() -> "No audio track of language " + language + ", saving audio itag "
+                Logger.printDebug(() -> "No audio track matches: " + language + ", saving audio itag "
                         + picked.patch_getItag() + " " + pickedTags);
                 return picked;
             }
@@ -999,7 +1007,7 @@ public class BaseInAppDownloadsPatch {
      * @param streamsClient Client of {@link #fetchDownloadStreams(String)}.
      * @return The video details, without a title if no download client answers with one.
      */
-    static VideoDetails detailsWithTitle(String videoId, VideoDetails details, ClientType streamsClient) {
+    public static VideoDetails detailsWithTitle(String videoId, VideoDetails details, ClientType streamsClient) {
         if (!details.getTitle().isEmpty()) {
             return details;
         }

@@ -238,11 +238,6 @@ internal val translucentNavigationBarFeatureFlagsPatch = patch {
     }
 }
 
-/**
- * The glass settings of the navigation bar, which other patches can add to.
- */
-internal val navigationBarGlassPreferences = mutableSetOf<BasePreference>()
-
 val navigationBarPatch = patch(
     name = "Navigation bar",
     description = "Adds options to hide and change the bottom navigation bar (such as the Shorts button) "
@@ -275,6 +270,7 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_hide_create_button"),
             SwitchPreference("morphe_hide_subscriptions_button"),
             SwitchPreference("morphe_hide_notifications_button"),
+            SwitchPreference("morphe_hide_messages_button"),
             SwitchPreference("morphe_hide_you_button"),
             SwitchPreference("morphe_move_you_button_to_toolbar", summary = true),
             ListPreference("morphe_you_tab_icon"),
@@ -309,8 +305,7 @@ val navigationBarPatch = patch(
             appearancePreferences += SwitchPreference("morphe_disable_auto_hide_navigation_bar", summary = true)
         }
 
-        navigationBarGlassPreferences.clear()
-        navigationBarGlassPreferences += setOf(
+        PreferenceScreen.GLASS_NAVIGATION_BAR.addPreferences(
             SwitchPreference("morphe_navigation_bar_glass", summary = true),
             seekBarPreference("morphe_navigation_bar_glass_opacity", titleKey = "morphe_glass_opacity_title"),
             SwitchPreference("morphe_navigation_bar_glass_round", summary = true),
@@ -343,12 +338,6 @@ val navigationBarPatch = patch(
                         titleKey = "morphe_appearance_title",
                         sorting = Sorting.UNSORTED,
                         preferences = appearancePreferences
-                    ),
-                    PreferenceCategory(
-                        key = "morphe_navigation_bar_glass_category",
-                        titleKey = "morphe_glass_category_title",
-                        sorting = Sorting.UNSORTED,
-                        preferences = navigationBarGlassPreferences
                     )
                 )
             )

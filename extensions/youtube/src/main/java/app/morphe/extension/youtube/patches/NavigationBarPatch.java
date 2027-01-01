@@ -110,8 +110,10 @@ import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.ViewTree;
 import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlass;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassNavBar;
 import app.morphe.extension.youtube.patches.components.ShortsFilter;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassSettings;
 import app.morphe.extension.youtube.patches.spoof.SpoofOSNamePatch;
 import app.morphe.extension.youtube.settings.Settings;
@@ -133,6 +135,7 @@ public final class NavigationBarPatch {
             put(NavigationBar.NavigationButton.HOME, Settings.HIDE_HOME_BUTTON.get());
             put(NavigationBar.NavigationButton.CREATE, Settings.HIDE_CREATE_BUTTON.get());
             put(NavigationBar.NavigationButton.NOTIFICATIONS, Settings.HIDE_NOTIFICATIONS_BUTTON.get());
+            put(NavigationBar.NavigationButton.MESSAGES, Settings.HIDE_MESSAGES_BUTTON.get());
             put(NavigationBar.NavigationButton.SHORTS, Settings.HIDE_SHORTS_BUTTON.get());
             put(NavigationBar.NavigationButton.SUBSCRIPTIONS, Settings.HIDE_SUBSCRIPTIONS_BUTTON.get());
             put(NavigationBar.NavigationButton.LIBRARY, Settings.HIDE_YOU_BUTTON.get() || MOVE_YOU_BUTTON_TO_TOOLBAR);
@@ -218,7 +221,7 @@ public final class NavigationBarPatch {
     private static final NavigationBarStyle NAVIGATION_BAR_STYLE = !isPatchIncluded()
             ? NavigationBarStyle.DEFAULT
             : Settings.NAVIGATION_BAR_STYLE.get() == NavigationBarStyle.DEFAULT
-                    && Settings.NAVIGATION_BAR_GLASS.get() && !Settings.HIDE_NAVIGATION_BAR.get()
+                    && GlassStyle.isShown(Settings.NAVIGATION_BAR_GLASS) && !Settings.HIDE_NAVIGATION_BAR.get()
                     ? NavigationBarStyle.TRANSLUCENT
                     : Settings.NAVIGATION_BAR_STYLE.get();
 
@@ -231,7 +234,7 @@ public final class NavigationBarPatch {
      * where the window is drawn behind them, see {@link #isNavigationBarBehindSystemButtons(boolean)}.
      */
     private static final boolean PAGES_BEHIND_GLASS_NAVIGATION_BAR = isPatchIncluded()
-            && Settings.NAVIGATION_BAR_GLASS.get() && !Settings.HIDE_NAVIGATION_BAR.get()
+            && GlassStyle.isShown(Settings.NAVIGATION_BAR_GLASS) && !Settings.HIDE_NAVIGATION_BAR.get()
             && NAVIGATION_BAR_STYLE != NavigationBarStyle.OPAQUE;
 
     private static final boolean NARROW_NAVIGATION_BUTTONS = Settings.NARROW_NAVIGATION_BUTTONS.get();
@@ -302,6 +305,10 @@ public final class NavigationBarPatch {
 
         if (HIDE_ACCOUNT_PICTURE && button == NavigationBar.NavigationButton.LIBRARY) {
             hideAccountPicture(tabView);
+        }
+
+        if (MOVE_YOU_BUTTON_TO_TOOLBAR && button == NavigationBar.NavigationButton.LIBRARY) {
+            YouToolbarButtonIcon.setYouTab(tabView);
         }
 
         if (button == NavigationBar.NavigationButton.NOTIFICATIONS) {
@@ -1878,7 +1885,7 @@ public final class NavigationBarPatch {
      */
     @Nullable
     public static MotionEvent navigationBarTouched(View navigationBar, MotionEvent event) {
-        if (LiquidGlassSettings.isNavbarActive()) {
+        if (LiquidGlass.isActive()) {
             // The touches of the liquid glass search button and tab lens.
             MotionEvent filtered = LiquidGlassNavBar.onNavigationBarTouch(navigationBar, event);
             if (filtered != event) {
@@ -3026,12 +3033,14 @@ public final class NavigationBarPatch {
      * Injection point.
      */
     public static void setToolbarSettingsOnClickListener(String enumName, View parentView, ImageView imageView) {
-        if (MOVE_YOU_BUTTON_TO_TOOLBAR && YOU_BUTTON_ACCOUNT_SWITCHER && imageView != null
-                && YTIconType.ACCOUNT_CIRCLE.name().equals(enumName)) {
-            Utils.runOnMainThread(() -> imageView.setOnLongClickListener(button -> {
-                openAccountSwitcher(button);
-                return true;
-            }));
+        if (MOVE_YOU_BUTTON_TO_TOOLBAR && imageView != null && YTIconType.ACCOUNT_CIRCLE.name().equals(enumName)) {
+            YouToolbarButtonIcon.setIcon(imageView);
+            if (YOU_BUTTON_ACCOUNT_SWITCHER) {
+                Utils.runOnMainThread(() -> imageView.setOnLongClickListener(button -> {
+                    openAccountSwitcher(button);
+                    return true;
+                }));
+            }
         }
         if (SHOW_TOOLBAR_SETTINGS_BUTTON && SETTING_BUTTON_ENUM_NAME.equals(enumName)) {
             if (imageView != null) {
