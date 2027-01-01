@@ -171,9 +171,9 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final BooleanSetting DOWNLOAD_PREFER_AV1 = new BooleanSetting("morphe_download_prefer_av1", FALSE, DOWNLOAD_MODE.availability(DownloadMode.IN_APP));
     public static final BooleanSetting DOWNLOAD_AV1_KEEP_OPUS = new BooleanSetting("morphe_download_av1_keep_opus", FALSE,
             parentsAll(DOWNLOAD_MODE.availability(DownloadMode.IN_APP), parent(DOWNLOAD_PREFER_AV1)));
-    public static final IntegerSetting DOWNLOAD_AV1_MAX_WIDTH = new IntegerSetting("morphe_download_av1_max_width", 0, ImportExport.EXCLUDE);
-    public static final IntegerSetting DOWNLOAD_AV1_MAX_HEIGHT = new IntegerSetting("morphe_download_av1_max_height", 0, ImportExport.EXCLUDE);
-    public static final IntegerSetting DOWNLOAD_AV1_MAX_FPS = new IntegerSetting("morphe_download_av1_max_fps", 0, ImportExport.EXCLUDE);
+    public static final IntegerSetting DOWNLOAD_AV1_MAX_WIDTH = new IntegerSetting("morphe_download_av1_max_width", 0, false, ImportExport.EXCLUDE);
+    public static final IntegerSetting DOWNLOAD_AV1_MAX_HEIGHT = new IntegerSetting("morphe_download_av1_max_height", 0, false, ImportExport.EXCLUDE);
+    public static final IntegerSetting DOWNLOAD_AV1_MAX_FPS = new IntegerSetting("morphe_download_av1_max_fps", 0, false, ImportExport.EXCLUDE);
     // Only YouTube Music has a preference for this.
     public static final BooleanSetting DOWNLOAD_FORCE_1080P = new BooleanSetting("morphe_download_force_1080p", FALSE, DOWNLOAD_MODE.availability(DownloadMode.IN_APP));
     // Language of the audio track in-app downloads save, such as "ru", or "original" for the original track.
